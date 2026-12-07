@@ -1,5 +1,6 @@
 ---
 import logo from "../assets/logo/logo.png";
+import PrimaryButton from '../components/buttons/PimaryButton.astro';
 
 interface NavigationLink {
     label: string;
@@ -80,12 +81,7 @@ const {
                 <div class="w-full h-0.5 bg-accent md:hidden"></div>
 
                 <li class="mt-1 md:mt-0">
-                    <a
-                        href="#contacto"
-                        class="w-full md:w-50  px-4 font-medium border-primary border-2 h-10 inline-flex items-center md:justify-center hover:bg-primary hover:text-primary-foreground transition-colors duration-200"
-                    >
-                        Solicitar asesoria
-                    </a>
+                    <PrimaryButton href="#contacto" text="Solicitar información"/>
                 </li>
             </ul>
         </nav>
