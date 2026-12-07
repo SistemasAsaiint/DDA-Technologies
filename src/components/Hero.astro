@@ -1,0 +1,39 @@
+---
+import fondo from '../assets/fondos/dda-1.png';
+
+import PrimaryButton from '../components/buttons/PimaryButton.astro';
+import SecondaryButton from '../components/buttons/SecondaryButton.astro';
+---
+
+<header class="relative overflow-hidden bg-secondary flex flex-col gap-2 w-full h-2/3 p-5 md:flex-row md:items-center">
+
+    <div class="relative z-20 text-primary-foreground md:w-[60%] flex flex-col gap-2">
+        <h1 class="font-regular text-4xl md:text-8xl">Eficiencia <span class="text-accent font-bold">logística real.</span></h1>
+        <p>Racks, montacargas, automatización para almacenes, centros de distribución y plantas de producción.</p>
+
+        <div class="w-[20%] h-0.5 md:w-[10%] bg-accent"></div>
+
+        <div class="flex flex-col gap-3 p-2 md:flex-row">
+            <PrimaryButton 
+                href="#contacto"
+                text="Conocer soluciones ➜"
+            />
+            <SecondaryButton 
+                href="#"
+                text="Hablemos de tu proyecto ➜"
+            />
+        </div>
+    </div>
+
+    <div class="relative z-10 md:w-[40%] h-60 bg-neutral/40">
+    </div>
+
+    <div class="absolute bottom-0 right-0 z-0 pointer-events-none flex justify-end items-end">
+        <img 
+            src={fondo.src} 
+            alt="" 
+            class="w-48 sm:w-64 md:w-96 lg:w-lg h-auto object-contain object-bottom-right-right block"
+        />
+    </div>
+
+</header>
