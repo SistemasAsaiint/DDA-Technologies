@@ -1,0 +1,89 @@
+---
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["scene", className]} data-exhibidores-scene>
+  <svg viewBox="0 0 800 600" role="img" aria-label="Góndolas de tienda que se resurten solas mientras pasa un carrito"></svg>
+</div>
+
+<style>
+  .scene{position:relative;width:100%;aspect-ratio:4/3}
+  svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .scene :global(.prod){transform-box:fill-box;transform-origin:50% 100%;transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
+  .scene :global(.prod.out){transform:scaleY(0);transition-timing-function:cubic-bezier(.5,0,.8,.4);transition-duration:.28s}
+</style>
+
+<script>
+  import { mountAll, runLoop, makeRnd, svgEl, BRAND as B } from "./loop";
+
+  mountAll("[data-exhibidores-scene]", (root) => {
+    const svg = root.querySelector("svg")!;
+    const rnd = makeRnd(5);
+    const COLORS = [B.amber, B.orange, B.sky, B.paper, B.carton, B.slate];
+    const pick = () => COLORS[Math.floor(rnd() * COLORS.length)];
+
+    // Piso
+    svgEl("rect", { x: 0, y: 520, width: 800, height: 16, fill: B.deep }, svg);
+    svgEl("line", { x1: 0, y1: 528, x2: 800, y2: 528, stroke: B.amber, "stroke-width": 3, "stroke-dasharray": "40 26" }, svg);
+
+    type Prod = { g: SVGGElement; body: SVGRectElement; busy: number };
+    const prods: Prod[] = [];
+    const SIGNS = ["NUEVO", "OFERTA", "TU MARCA"];
+    [60, 300, 540].forEach((gx, gi) => {
+      const W = 200, TOP = 170;
+      svgEl("rect", { x: gx, y: TOP, width: W, height: 520 - TOP, fill: B.panel, rx: 4 }, svg);
+      for (let y = TOP + 18; y < 500; y += 22) for (let x = gx + 14; x < gx + W; x += 22)
+        svgEl("circle", { cx: x, cy: y, r: 1.6, fill: B.navy }, svg);           // panel perforado
+      svgEl("rect", { x: gx - 6, y: TOP - 36, width: W + 12, height: 34, fill: B.orange, rx: 3 }, svg);
+      const tx = svgEl("text", { x: gx + W / 2, y: TOP - 13, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 800, "letter-spacing": 2 }, svg);
+      tx.textContent = SIGNS[gi];
+      [505, 418, 331, 244].forEach((sy) => {
+        let x = gx + 10;
+        while (x < gx + W - 28) {
+          const w = 18 + Math.floor(rnd() * 16), h = 30 + Math.floor(rnd() * 34);
+          if (x + w > gx + W - 8) break;
+          const g = svgEl("g", { class: "prod out" }, svg) as SVGGElement;
+          const body = svgEl("rect", { x, y: sy - h, width: w, height: h, rx: 3, fill: pick() }, g) as SVGRectElement;
+          svgEl("rect", { x: x + 3, y: sy - h * 0.62, width: w - 6, height: Math.max(6, h * 0.22), rx: 1.5, fill: "#fff", opacity: 0.35 }, g);
+          prods.push({ g, body, busy: 0 });
+          x += w + 5;
+        }
+        svgEl("rect", { x: gx + 4, y: sy, width: W - 8, height: 7, fill: B.steel }, svg);
+        svgEl("rect", { x: gx + 4, y: sy + 7, width: W - 8, height: 9, fill: B.amber, opacity: 0.9 }, svg); // cenefa de precio
+      });
+    });
+
+    // Carrito
+    const cart = svgEl("g", {}, svg);
+    const inner = svgEl("g", {}, cart);
+    svgEl("path", { d: "M-46 -78 L-36 -30 L36 -30 L46 -78 Z", fill: "none", stroke: B.paper, "stroke-width": 5, "stroke-linejoin": "round" }, inner);
+    for (const x of [-24, -8, 8, 24]) svgEl("line", { x1: x, y1: -76, x2: x * 0.82, y2: -32, stroke: B.paper, "stroke-width": 2, opacity: 0.6 }, inner);
+    svgEl("path", { d: "M-46 -78 L-62 -96 L-76 -96", fill: "none", stroke: B.paper, "stroke-width": 5, "stroke-linecap": "round" }, inner);
+    svgEl("path", { d: "M-36 -30 L-40 -14 L40 -14", fill: "none", stroke: B.paper, "stroke-width": 4 }, inner);
+    svgEl("rect", { x: -30, y: -100, width: 22, height: 30, rx: 3, fill: B.amber }, inner);
+    svgEl("rect", { x: -4, y: -92, width: 26, height: 22, rx: 3, fill: B.orange }, inner);
+    svgEl("rect", { x: 14, y: -104, width: 18, height: 34, rx: 3, fill: B.sky }, inner);
+    for (const x of [-30, 32]) svgEl("circle", { cx: x, cy: -6, r: 7, fill: B.deep, stroke: B.steel, "stroke-width": 3 }, inner);
+
+    let next = 0, lastX = 400;
+    runLoop(root, (t) => {
+      // Entrada escalonada al inicio
+      prods.forEach((p, i) => { if (!p.busy && t >= i * 0.025) { p.g.classList.remove("out"); p.busy = -1; } });
+      // Resurtido continuo: un producto sale y entra otro
+      if (t > 2 && t >= next) {
+        next = t + 0.45;
+        const free = prods.filter((p) => p.busy === -1);
+        const p = free[Math.floor(rnd() * free.length)];
+        if (p) {
+          p.busy = 1; p.g.classList.add("out");
+          setTimeout(() => { p.body.setAttribute("fill", pick()); p.g.classList.remove("out"); setTimeout(() => (p.busy = -1), 400); }, 380);
+        }
+      }
+      const x = 400 + 330 * Math.sin(t * 0.35);
+      const dir = x >= lastX ? 1 : -1; lastX = x;
+      cart.setAttribute("transform", `translate(${x.toFixed(1)} 528)`);
+      inner.setAttribute("transform", `scale(${dir} 1)`);
+    }, { staticT: 30 });
+  });
+</script>

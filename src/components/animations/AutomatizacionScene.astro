@@ -1,0 +1,127 @@
+---
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["scene", className]} data-automatizacion-scene>
+  <canvas aria-label="Brazo robótico pasando cajas de una banda transportadora a otra"></canvas>
+</div>
+
+<style>
+  .scene{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+
+<script>
+  import { createStage, platform, pallet, mountAll, seg, lerp, COL, THREE } from "./kit";
+
+  mountAll("[data-automatizacion-scene]", (root) => {
+    const s = createStage(root, { w: 15.5, h: 11.5, target: [-3.6, 0.8, -3.2], seed: 31 });
+    const { box, scene } = s;
+    platform(s, 11.6, 10.8, -3.8, -3.4);
+
+    const R = 1.7, TOP = 0.9, BOX = 0.6, V = 1.0, P = 3.2;
+    const A0 = -R - 7.2, A1 = -R + 0.45;        // banda A sobre X (avanza a +X)
+    const B0 = -R + 0.45, B1 = -R - 6.2;        // banda B sobre Z (avanza a -Z)
+
+    // Banda transportadora con superficie animada
+    const belts: THREE.Texture[] = [];
+    const conveyor = (x0: number, z0: number, x1: number, z1: number) => {
+      const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
+      const g = new THREE.Group(); g.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2);
+      g.rotation.y = Math.atan2(-dz, dx); scene.add(g);
+      box(g, COL.dark, len, 0.22, 0.82, 0, TOP - 0.15, 0, 0.6, 0.3);
+      const bt = s.tex(64, 16, (c) => { c.fillStyle = "#1b2233"; c.fillRect(0, 0, 64, 16); c.fillStyle = "#2c3650"; c.fillRect(0, 0, 8, 16); });
+      bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(len / 0.35, 1); belts.push(bt);
+      const belt = box(g, new THREE.MeshStandardMaterial({ map: bt, roughness: 0.7 }), len, 0.04, 0.68, 0, TOP - 0.02, 0);
+      belt.castShadow = false;
+      for (const sz of [-0.42, 0.42]) box(g, COL.steel, len, 0.1, 0.06, 0, TOP + 0.04, sz, 0.4, 0.6);
+      for (let x = -len / 2 + 0.4; x <= len / 2 - 0.3; x += 1.5)
+        for (const sz of [-0.34, 0.34]) box(g, COL.dark, 0.08, TOP - 0.25, 0.08, x, (TOP - 0.25) / 2, sz, 0.6, 0.3);
+    };
+    conveyor(A0, 0, A1, 0);
+    conveyor(0, B0, 0, B1);
+
+    // Alimentador y túnel de salida (las cajas entran y salen por ahí)
+    const hood = (x: number, z: number, ry: number) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+      box(g, COL.navy, 1.3, 0.55, 1.3, 0, 1.75, 0, 0.5);
+      for (const sz of [-0.6, 0.6]) box(g, COL.navy, 1.3, 1.5, 0.1, 0, 0.75, sz, 0.5);
+      box(g, COL.orange, 1.32, 0.12, 1.32, 0, 2.05, 0, 0.5);
+      box(g, COL.amber, 0.05, 0.9, 1.1, 0.62, 1.2, 0, 0.5).material = new THREE.MeshStandardMaterial({ color: COL.amber, transparent: true, opacity: 0.35 });
+    };
+    hood(A0 + 0.1, 0, 0);
+    hood(0, B1 + 0.1, Math.PI / 2);
+
+    // Brazo robótico
+    box(scene, COL.navy, 1.1, 0.3, 1.1, 0, 0.15, 0, 0.5);
+    const col = new THREE.Group(); col.position.y = 0.3; scene.add(col);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 2.7, 20), s.M(COL.steel, 0.35, 0.6));
+    post.position.y = 1.35; post.castShadow = true; col.add(post);
+    const head = new THREE.Group(); col.add(head);
+    box(head, COL.orange, 0.55, 0.42, 0.55, 0, 0, 0, 0.45);
+    box(head, COL.amber, R + 0.3, 0.2, 0.26, R / 2 + 0.05, 0.05, 0, 0.45);
+    box(head, COL.black, 0.14, 0.14, 0.14, R, -0.13, 0);
+    box(head, COL.steel, 0.62, 0.04, 0.62, R, -0.23, 0, 0.4, 0.6);
+    const led = new THREE.MeshStandardMaterial({ color: "#35dfad", emissive: "#35dfad", emissiveIntensity: 1 });
+    box(head, led, 0.08, 0.08, 0.08, 0, 0.26, 0);
+
+    // Zona de seguridad
+    for (const [w, d, x, z] of [[3, 0.08, 0, 1.4], [0.08, 3, 1.4, 0]] as const) box(scene, COL.amber, w, 0.01, d, x, 0.012, z);
+    // Gabinete de control y tarimas de producto terminado
+    box(scene, COL.slate, 0.8, 1.6, 0.5, -6.3, 0.8, -2.2, 0.5, 0.3);
+    const lamp = new THREE.MeshStandardMaterial({ color: COL.amber, emissive: COL.amber, emissiveIntensity: 1 });
+    box(scene, lamp, 0.14, 0.14, 0.06, -6.3, 1.35, -1.93);
+    pallet(s, scene, -3.4, 0, -4.4, 2).rotation.y = 0.1;
+    pallet(s, scene, -5, 0, -4.5, 1);
+
+    // Cajas (pool)
+    const boxGeo = new THREE.BoxGeometry(BOX, BOX, BOX);
+    const palette = [...COL.cart, COL.amber];
+    const pool = Array.from({ length: 10 }, () => {
+      const m = new THREE.Mesh(boxGeo, new THREE.MeshStandardMaterial({ roughness: 0.8 }));
+      m.castShadow = m.receiveShadow = true; scene.add(m); return m;
+    });
+    const tapeGeo = new THREE.BoxGeometry(BOX + 0.005, 0.02, 0.14);
+    pool.forEach((m) => { const tp = new THREE.Mesh(tapeGeo, s.M("#e9d8b4", 0.6)); tp.position.y = BOX / 2; m.add(tp); });
+    const colorOf = (n: number) => palette[((n % palette.length) + palette.length) % palette.length];
+    const ON = TOP + BOX / 2;
+
+    s.run((t, dt) => {
+      belts.forEach((b) => (b.offset.x -= (V * dt) / 0.35));
+      lamp.emissiveIntensity = 0.4 + Math.max(0, Math.sin(t * 4)) * 1.2;
+      const n = Math.floor(t / P), c = t - n * P;
+
+      // Movimiento del brazo
+      const th = c < 0.9 ? Math.PI : c < 1.7 ? lerp(Math.PI, Math.PI / 2, seg(c, 0.9, 1.7))
+        : c < 2.5 ? Math.PI / 2 : lerp(Math.PI / 2, Math.PI, seg(c, 2.5, 3.2));
+      const up = 2.4, dn = 1.75;
+      const a = c < 0.35 ? lerp(up, dn, seg(c, 0, 0.35)) : c < 0.75 ? lerp(dn, up, seg(c, 0.35, 0.75))
+        : c < 1.7 ? up : c < 2.05 ? lerp(up, dn, seg(c, 1.7, 2.05)) : c < 2.45 ? lerp(dn, up, seg(c, 2.05, 2.45)) : up;
+      col.rotation.y = th; head.position.y = a - 0.3;
+
+      let k = 0;
+      const put = (idx: number, x: number, y: number, z: number, ry = 0) => {
+        const m = pool[k++]; if (!m) return;
+        m.visible = true; m.position.set(x, y, z); m.rotation.y = ry;
+        (m.material as THREE.MeshStandardMaterial).color.set(colorOf(idx));
+      };
+      // En banda A, acercándose
+      for (let j = 1; j <= 3; j++) {
+        const x = -R - V * (j * P - c);
+        if (x > A0 + 0.75) put(n + j, x, ON, 0);
+      }
+      // Caja actual: esperando, en el brazo o ya en banda B
+      if (c < 0.35) put(n, -R, ON, 0);
+      else if (c < 2.05) put(n, Math.cos(th) * R, a - 0.25 - BOX / 2, -Math.sin(th) * R, th);
+      // En banda B, alejándose
+      for (let m = 0; m <= 3; m++) {
+        const since = c - 2.05 + m * P;
+        if (since < 0) continue;
+        const z = -R - V * since;
+        if (z > B1 + 0.75) put(n - m, 0, ON, z);
+      }
+      for (; k < pool.length; k++) pool[k].visible = false;
+    }, 1.2);
+  });
+</script>

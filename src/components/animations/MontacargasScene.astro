@@ -1,0 +1,57 @@
+---
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["scene", className]} data-montacargas-scene>
+  <canvas aria-label="Montacargas en plataforma giratoria elevando una tarima"></canvas>
+</div>
+
+<style>
+  .scene{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+</style>
+
+<script>
+  import { createStage, platform, pallet, forklift, mountAll, seg, lerp, COL, THREE } from "./kit";
+
+  mountAll("[data-montacargas-scene]", (root) => {
+    const s = createStage(root, { w: 13.8, h: 10.6, target: [0, 1.3, 0], seed: 11 });
+    platform(s, 9, 9);
+
+    // Plataforma giratoria tipo showroom
+    const table = new THREE.Group(); s.scene.add(table);
+    const disk = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.18, 64), s.M(COL.navy, 0.5));
+    disk.position.y = 0.09; disk.receiveShadow = true; table.add(disk);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.05, 8, 96), s.M(COL.orange, 0.4));
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.18; table.add(ring);
+    for (let i = 0; i < 12; i++) {           // marcas en el borde del disco
+      const a = (i / 12) * Math.PI * 2;
+      s.box(table, COL.amber, 0.28, 0.02, 0.08, Math.cos(a) * 3.05, 0.19, Math.sin(a) * 3.05).rotation.y = -a;
+    }
+
+    const fk = forklift(s);
+    fk.group.position.set(0, 0.18, -0.45);
+    table.add(fk.group);
+    pallet(s, fk.forkMark, 0, 0, 0, 2);
+
+    // Ambientación en las esquinas
+    pallet(s, s.scene, -3.7, 0, -3.7, 2);
+    pallet(s, pallet(s, s.scene, 3.7, 0, -3.7, 0), 0, 0.17, 0, 2);
+    pallet(s, s.scene, -3.7, 0, 3.6, 1).rotation.y = 0.3;
+    for (const [x, z] of [[3.9, 3.9], [3.3, 3.9], [3.9, 3.3]]) {   // conos
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 16), s.M(COL.orange, 0.6));
+      cone.position.set(x, 0.23, z); cone.castShadow = true; s.scene.add(cone);
+    }
+
+    // Ciclo de 9 s: sube la carga, espera, baja.
+    const P = 9;
+    s.run((t) => {
+      table.rotation.y = t * 0.32;
+      const c = t % P;
+      const lift = c < 1 ? 0 : c < 3.6 ? lerp(0, 2.3, seg(c, 1, 3.6)) : c < 5.2 ? 2.3 : lerp(2.3, 0, seg(c, 5.2, 7.6));
+      fk.carriage.position.y = 0.12 + lift / 1.15;
+      fk.beaconMat.emissiveIntensity = 0.3 + 1.4 * Math.max(0, Math.sin(t * 7));
+    }, 4.2);
+  });
+</script>
