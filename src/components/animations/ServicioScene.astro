@@ -1,0 +1,95 @@
+---
+interface Props { class?: string }
+const { class: className = "" } = Astro.props;
+---
+
+<div class:list={["scene", className]} data-servicio-scene>
+  <svg viewBox="0 0 800 600" role="img" aria-label="Engranes girando y lista de mantenimiento que se va completando"></svg>
+</div>
+
+<style>
+  .scene{position:relative;width:100%;aspect-ratio:4/3}
+  svg{position:absolute;inset:0;width:100%;height:100%;display:block;font-family:inherit}
+</style>
+
+<script>
+  import { mountAll, runLoop, svgEl, seg, BRAND as B } from "./loop";
+
+  mountAll("[data-servicio-scene]", (root) => {
+    const svg = root.querySelector("svg")!;
+    const MOD = 12.5;  // tamaño de diente común para que engranen
+    const gearPath = (n: number) => {
+      const r = (MOD * n) / 2, ro = r + MOD * 0.8, ri = r - MOD, p = (Math.PI * 2) / n;
+      let d = "";
+      for (let i = 0; i < n; i++) {
+        const a = i * p;
+        const P = (rad: number, ang: number) => `${(Math.cos(ang) * rad).toFixed(1)} ${(Math.sin(ang) * rad).toFixed(1)}`;
+        d += `${i ? "L" : "M"}${P(ri, a - p * 0.32)}L${P(ro, a - p * 0.17)}L${P(ro, a + p * 0.17)}L${P(ri, a + p * 0.32)}`;
+      }
+      return d + "Z";
+    };
+    type Gear = { g: SVGGElement; ratio: number; phase: number };
+    const gear = (cx: number, cy: number, n: number, fill: string): SVGGElement => {
+      const wrap = svgEl("g", { transform: `translate(${cx} ${cy})` }, svg);
+      const g = svgEl("g", {}, wrap) as SVGGElement;
+      const r = (MOD * n) / 2;
+      svgEl("path", { d: gearPath(n), fill }, g);
+      svgEl("circle", { r: r * 0.62, fill: B.panel }, g);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        svgEl("circle", { cx: Math.cos(a) * r * 0.4, cy: Math.sin(a) * r * 0.4, r: r * 0.1, fill: B.navy }, g);
+      }
+      svgEl("circle", { r: r * 0.2, fill: fill }, g);
+      svgEl("circle", { r: r * 0.08, fill: B.navy }, g);
+      return g;
+    };
+    const n1 = 16, c1 = { x: 230, y: 320 };
+    const g1 = gear(c1.x, c1.y, n1, B.amber);
+    const gears: Gear[] = [{ g: g1, ratio: 1, phase: 0 }];
+    const mesh = (n: number, alphaDeg: number, fill: string) => {
+      const a = (alphaDeg * Math.PI) / 180, dist = (MOD * (n1 + n)) / 2;
+      const g = gear(c1.x + Math.cos(a) * dist, c1.y + Math.sin(a) * dist, n, fill);
+      const p2 = (Math.PI * 2) / n;
+      gears.push({ g, ratio: -n1 / n, phase: a + Math.PI - p2 / 2 + a * (n1 / n) });
+    };
+    mesh(10, -40, B.orange);
+    mesh(7, 115, B.sky);
+
+    // Tarjeta de mantenimiento
+    const X = 470, Y = 110;
+    svgEl("rect", { x: X, y: Y, width: 290, height: 380, rx: 14, fill: B.panel }, svg);
+    svgEl("rect", { x: X, y: Y, width: 290, height: 6, rx: 3, fill: B.orange }, svg);
+    const title = svgEl("text", { x: X + 22, y: Y + 46, fill: "#fff", "font-size": 18, "font-weight": 800 }, svg);
+    title.textContent = "Plan de mantenimiento";
+    const ITEMS = ["Inspección de racks", "Revisión de montacargas", "Ajuste de anclajes", "Capacitación de operadores"];
+    const rows = ITEMS.map((s, i) => {
+      const y = Y + 84 + i * 62;
+      const bx = svgEl("rect", { x: X + 22, y, width: 28, height: 28, rx: 6, fill: "none", stroke: B.sky, "stroke-width": 2.5 }, svg);
+      const ck = svgEl("path", { d: `M${X + 29} ${y + 14}L${X + 34} ${y + 20}L${X + 44} ${y + 8}`, fill: "none", stroke: B.amber, "stroke-width": 4, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, svg);
+      const tx = svgEl("text", { x: X + 64, y: y + 19, fill: B.sky, "font-size": 14, "font-weight": 600 }, svg);
+      tx.textContent = s;
+      return { bx, ck, tx };
+    });
+    svgEl("rect", { x: X + 22, y: Y + 338, width: 246, height: 10, rx: 5, fill: B.navy }, svg);
+    const bar = svgEl("rect", { x: X + 22, y: Y + 338, width: 0, height: 10, rx: 5, fill: B.orange }, svg);
+    const pct = svgEl("text", { x: X + 268, y: Y + 326, "text-anchor": "end", fill: B.amber, "font-size": 16, "font-weight": 800 }, svg);
+
+    const P = 8.5, AT = [1, 2.2, 3.4, 4.6];
+    runLoop(root, (t) => {
+      const deg = t * 28;
+      gears.forEach((g) => g.g.setAttribute("transform", `rotate(${(deg * g.ratio + (g.phase * 180) / Math.PI).toFixed(2)})`));
+      const c = t % P, reset = seg(c, 7.2, 7.8);
+      let done = 0;
+      rows.forEach((r, i) => {
+        const k = seg(c, AT[i], AT[i] + 0.45) * (1 - reset);
+        done += k;
+        r.ck.setAttribute("stroke-dashoffset", (1 - k).toFixed(3));
+        r.bx.setAttribute("stroke", k > 0.5 ? B.amber : B.sky);
+        r.tx.setAttribute("fill", k > 0.5 ? "#fff" : B.sky);
+      });
+      const f = done / rows.length;
+      bar.setAttribute("width", (246 * f).toFixed(1));
+      pct.textContent = `${Math.round(f * 100)}%`;
+    }, { staticT: 6 });
+  });
+</script>
