@@ -1,0 +1,73 @@
+---
+import StaticTags from '../components/buttons/StaticTags.astro';
+const values = [
+  "Innovación",
+  "Inteligencia",
+  "Ejecución",
+  "Adaptabilidad",
+  "Integridad",
+  "Colaboración",
+];
+---
+
+<section
+  id="nosotros"
+  aria-labelledby="nosotros-titulo"
+  class="relative overflow-hidden text-secondary-foreground font-sans"
+>
+  <div class="mx-auto max-w-6xl px-6 md:px-10">
+    <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col justify-center items-center border-b border-soft/30 pb-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+        <span class="block text-xs font-bold uppercase tracking-[0.22em] text-soft">
+          Trayectoria
+        </span>
+        <div
+          aria-label="Desde 2021"
+          class="year-outline mt-1 select-none font-black leading-[0.82] tracking-[-0.06em] text-[clamp(4.75rem,15vw,11.5rem)]"
+        >
+          2021
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <h2
+          id="nosotros-titulo"
+          class="max-w-2xl text-3xl md:text-7xl font-black leading-[1.08] tracking-tight text-white sm:text-4xl"
+        >
+          Resolvemos lo que la industria necesita de verdad.
+        </h2>
+
+        <p class="max-w-[62ch] text-base leading-relaxed text-primary-text">
+          DDA Technologies nace de Diseño y Desarrollo Advanteq México: un equipo de profesionales que construye sistemas con un mismo estándar, eficiencia logística real. Integramos inteligencia artificial en nuestros procesos de diseño y desarrollo, y también para nuestros clientes.
+        </p>
+
+        <ul class="flex flex-wrap gap-2.5 pt-2" aria-label="Valores">
+                <StaticTags items={values}/>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-6 border-t border-soft/25 pt-10 md:grid-cols-2 md:gap-8">
+      <article class="rounded-md bg-white/4 p-6 border border-soft/20">
+        <h3 class="text-xl font-black tracking-tight text-accent">Misión</h3>
+        <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text">
+          Desarrollar soluciones tecnológicas e industriales que optimicen la operación, productividad y crecimiento de las empresas, integrando ingeniería, software, automatización y análisis de datos.
+        </p>
+      </article>
+
+      <article class="rounded-md bg-white/4 p-6 border border-soft/20">
+        <h3 class="text-xl font-black tracking-tight text-accent">Visión</h3>
+        <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text">
+          Ser la empresa mexicana de referencia en tecnología aplicada a la industria, con un ecosistema de soluciones inteligentes para almacenes, centros de distribución y procesos productivos.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .year-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-soft);
+  }
+</style>
