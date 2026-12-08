@@ -1,0 +1,35 @@
+[
+  {
+    "id": "racks",
+    "buttonTitle": "Racks",
+    "title": "Sistemas de Almacenamiento Industrial",
+    "description": "Maximizamos la capacidad vertical y horizontal de tu centro de distribución con estructuras certificadas.",
+    "items": [
+      "Racks selectivos de alta densidad",
+      "Sistemas Drive-In y Push-Back",
+      "Mezzanines y entrepisos estructurales"
+    ]
+  },
+  {
+    "id": "montacargas",
+    "buttonTitle": "Montacargas",
+    "title": "Equipos de Manejo de Materiales",
+    "description": "Flotas eléctricas y de combustión diseñadas para operar en pasillos angostos y jornadas intensivas.",
+    "items": [
+      "Montacargas retráctiles para gran altura",
+      "Patines eléctricos y apiladores",
+      "Mantenimiento preventivo y refacciones"
+    ]
+  },
+  {
+    "id": "automatizacion",
+    "buttonTitle": "Automatización",
+    "title": "Flujo Logístico Inteligente",
+    "description": "Integramos tecnología para reducir errores operativos y acelerar el surtido de pedidos.",
+    "items": [
+      "Transportadores motorizados y sorters",
+      "Sistemas Pick-to-Light",
+      "Integración con WMS"
+    ]
+  }
+]
