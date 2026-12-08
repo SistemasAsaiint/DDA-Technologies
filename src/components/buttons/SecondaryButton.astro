@@ -1,0 +1,17 @@
+---
+const { href, text, className = "" } = Astro.props;
+---
+
+<a
+	href={href}
+	class:list={[
+		"group relative overflow-hidden w-full md:w-60 px-4 font-medium border-accent border-2 h-10 inline-flex items-center md:justify-center hover:text-secondary transition-colors duration-300",
+		className,
+	]}
+>
+	<span
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-y-0 -left-6 w-[140%] -translate-x-full skew-x-[-24deg] bg-accent transition-transform duration-600 ease-out group-hover:translate-x-0"
+	/>
+	<span class="relative z-10">{text}</span>
+</a>

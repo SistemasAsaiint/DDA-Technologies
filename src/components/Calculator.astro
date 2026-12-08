@@ -1,0 +1,348 @@
+---
+interface Props {
+  id?: string;
+}
+
+const { id = "calculadora" } = Astro.props;
+---
+
+<section
+  id={id}
+  class="bg-dark-blue py-16 text-primary-foreground sm:py-20"
+  aria-labelledby={`${id}-title`}
+>
+  <div class="page-container">
+    <h2
+      id={`${id}-title`}
+      class="max-w-2xl text-3xl md:text-5xl font-bold tracking-tight text-primary-foreground sm:text-4xl"
+    >
+      Estima cuántas tarimas caben en tu nave.
+    </h2>
+
+    <div
+      class="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-16"
+    >
+      <!-- Controles -->
+      <div class="space-y-7">
+        <div>
+          <label
+            for={`${id}-L`}
+            class="mb-2.5 flex items-baseline justify-between font-bold text-primary"
+          >
+            <span>Largo de la nave</span>
+            <output
+              id={`${id}-Lv`}
+              for={`${id}-L`}
+              class="text-lg font-extrabold tabular-nums text-primary"
+            >
+              80 m
+            </output>
+          </label>
+          <input
+            id={`${id}-L`}
+            type="range"
+            min="20"
+            max="200"
+            step="1"
+            value="80"
+            class="h-7 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          />
+          <div class="mt-1 flex justify-between text-xs font-medium text-primary-foreground/80">
+            <span>20 m (Compacta)</span>
+            <span>200 m (CEDIS)</span>
+          </div>
+        </div>
+
+        <div>
+          <label
+            for={`${id}-A`}
+            class="mb-2.5 flex items-baseline justify-between font-bold text-primary-foreground"
+          >
+            <span>Ancho de la nave</span>
+            <output
+              id={`${id}-Av`}
+              for={`${id}-A`}
+              class="text-lg font-extrabold tabular-nums text-primary"
+            >
+              40 m
+            </output>
+          </label>
+          <input
+            id={`${id}-A`}
+            type="range"
+            min="15"
+            max="120"
+            step="1"
+            value="40"
+            class="h-7 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          />
+          <div class="mt-1 flex justify-between text-xs font-medium text-primary-foreground/80">
+            <span>15 m</span>
+            <span>120 m</span>
+          </div>
+        </div>
+
+        <div>
+          <label
+            for={`${id}-H`}
+            class="mb-2.5 flex items-baseline justify-between font-bold text-primary-foreground"
+          >
+            <span>Altura libre</span>
+            <output
+              id={`${id}-Hv`}
+              for={`${id}-H`}
+              class="text-lg font-extrabold tabular-nums text-primary"
+            >
+              9 m
+            </output>
+          </label>
+          <input
+            id={`${id}-H`}
+            type="range"
+            min="5"
+            max="14"
+            step="0.5"
+            value="9"
+            class="h-7 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          />
+          <div class="mt-1 flex justify-between text-xs font-medium text-primary-foreground/80">
+            <span>5 m</span>
+            <span>14 m</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de resultados -->
+      <div
+        class="relative overflow-hidden rounded-2xl bg-secondary p-6 text-primary-foreground-foreground shadow-xl ring-1 ring-soft/25 sm:p-10 lg:p-12"
+      >
+        <div
+          class="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-primary/15 blur-3xl"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative">
+          <div
+            id={`${id}-pos`}
+            class="text-5xl leading-none font-black tracking-tight tabular-nums text-accent transition-transform duration-300 sm:text-7xl lg:text-8xl"
+            aria-live="polite"
+          >
+            0
+          </div>
+          <p class="mt-2 text-sm font-medium text-primary-text sm:text-base">
+            posiciones de tarima aproximadas
+          </p>
+
+          <dl
+            class="my-6 grid grid-cols-3 gap-4 border-y border-soft/25 py-4 text-sm text-primary-text"
+          >
+            <div>
+              <dt class="text-xs text-soft">niveles</dt>
+              <dd
+                id={`${id}-niv`}
+                class="mt-0.5 text-xl font-extrabold tabular-nums text-primary-foreground-foreground sm:text-2xl"
+              >
+                0
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-soft">pasillos</dt>
+              <dd
+                id={`${id}-pas`}
+                class="mt-0.5 text-xl font-extrabold tabular-nums text-primary-foreground-foreground sm:text-2xl"
+              >
+                0
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-soft">filas de rack</dt>
+              <dd
+                id={`${id}-fil`}
+                class="mt-0.5 text-xl font-extrabold tabular-nums text-primary-foreground-foreground sm:text-2xl"
+              >
+                0
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Esquema visual con lógica operativa -->
+          <div
+            class="rounded-xl border border-soft/20 bg-secondary/60 p-3.5"
+            aria-hidden="true"
+          >
+            <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-primary-text">
+              <span class="font-semibold text-primary-foreground-foreground">
+                Corte de elevación del rack
+              </span>
+              <span id={`${id}-bays-label`} class="tabular-nums text-soft">
+                0 bahías por fila
+              </span>
+            </div>
+
+            <!-- Contenedor del rack (el suelo va abajo) -->
+            <div
+              id={`${id}-grid`}
+              class="grid min-h-24 items-end gap-1 border-b-2 border-neutral/40 pb-1.5"
+            ></div>
+
+            <!-- Leyenda de zonas -->
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-primary-text">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="inline-block h-2.5 w-2.5 rounded-xs bg-accent"></span>
+                Picking (nivel piso)
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="inline-block h-2.5 w-2.5 rounded-xs bg-soft"></span>
+                Reserva en altura
+              </span>
+              <span
+                id={`${id}-legend-density`}
+                class="inline-flex items-center gap-1.5 transition-opacity duration-300"
+              >
+                <span class="inline-block h-2.5 w-2.5 rounded-xs bg-primary"></span>
+                Alta densidad
+              </span>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-primary-text/75">
+            Estimación inicial con rack selectivo doble y pasillos de 3.4 m. El
+            diseño real depende de tu carga, tu equipo y tu operación.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ id }}>
+  (() => {
+    const root = document.getElementById(id);
+    if (!root || root.dataset.initialized === "true") return;
+    root.dataset.initialized = "true";
+
+    const $ = (sel) => root.querySelector(sel);
+    const inputL = $(`#${id}-L`);
+    const inputA = $(`#${id}-A`);
+    const inputH = $(`#${id}-H`);
+    const outL = $(`#${id}-Lv`);
+    const outA = $(`#${id}-Av`);
+    const outH = $(`#${id}-Hv`);
+    const outPos = $(`#${id}-pos`);
+    const outNiv = $(`#${id}-niv`);
+    const outPas = $(`#${id}-pas`);
+    const outFil = $(`#${id}-fil`);
+    const baysLabel = $(`#${id}-bays-label`);
+    const legendDensity = $(`#${id}-legend-density`);
+    const grid = $(`#${id}-grid`);
+
+    let shown = 0;
+    let rafId = null;
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    function animateCount(target) {
+      if (rafId) cancelAnimationFrame(rafId);
+      const startVal = shown;
+      const startTime = performance.now();
+      const duration = 420;
+
+      const step = (now) => {
+        const rawProgress = Math.min(1, (now - startTime) / duration);
+        const eased = easeOutCubic(rawProgress);
+        const current = Math.round(startVal + (target - startVal) * eased);
+        outPos.textContent = current.toLocaleString("es-MX");
+
+        if (rawProgress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          shown = target;
+          outPos.textContent = target.toLocaleString("es-MX");
+          rafId = null;
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    function renderRackElevation(cols, levels, aisles, totalBays) {
+      const totalCells = cols * levels;
+      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+      baysLabel.textContent = `${totalBays} bahías × ${levels} niveles`;
+
+      // Mostrar u ocultar énfasis de alta densidad según el ancho de la nave
+      const hasHighDensity = aisles >= 4 && levels >= 3;
+      legendDensity.classList.toggle("opacity-100", hasHighDensity);
+      legendDensity.classList.toggle("opacity-35", !hasHighDensity);
+
+      if (grid.children.length !== totalCells) {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < totalCells; i++) {
+          const cell = document.createElement("span");
+          cell.className =
+            "block h-3 rounded-xs transition-all duration-300 ease-out";
+          frag.appendChild(cell);
+        }
+        grid.replaceChildren(frag);
+      }
+
+      // Zona central de alta rotación (tercio medio del largo)
+      const centerStart = Math.floor(cols * 0.3);
+      const centerEnd = Math.ceil(cols * 0.7);
+
+      Array.from(grid.children).forEach((cell, idx) => {
+        const row = Math.floor(idx / cols); // 0 = nivel más alto, levels - 1 = piso
+        const col = idx % cols;
+        const isGroundLevel = row === levels - 1;
+        const isCenterCore = col >= centerStart && col < centerEnd;
+        const isUpperReserve = row === 0 && levels >= 4;
+
+        // Limpiar clases de color previas
+        cell.classList.remove("bg-accent", "bg-primary", "bg-soft", "opacity-60", "opacity-90", "opacity-100");
+
+        if (isGroundLevel) {
+          // Nivel de piso: picking rápido
+          cell.classList.add("bg-accent", "opacity-100");
+        } else if (hasHighDensity && isCenterCore && !isUpperReserve) {
+          // Núcleo central en naves anchas: alta densidad / rotación
+          cell.classList.add("bg-primary", "opacity-90");
+        } else {
+          // Reserva estándar en altura
+          cell.classList.add("bg-soft", isUpperReserve ? "opacity-60" : "opacity-90");
+        }
+      });
+    }
+
+    function calculate() {
+      const L = Number(inputL.value);
+      const A = Number(inputA.value);
+      const H = Number(inputH.value);
+
+      outL.textContent = `${L} m`;
+      outA.textContent = `${A} m`;
+      outH.textContent = `${H} m`;
+
+      const pas = Math.max(1, Math.floor(A / 5.6));
+      const fil = pas * 2;
+      const bays = Math.max(1, Math.floor((L - 6) / 2.7));
+      const niv = Math.max(1, Math.floor((H - 0.6) / 1.8));
+      const pos = fil * bays * 2 * niv;
+
+      outNiv.textContent = String(niv);
+      outPas.textContent = String(pas);
+      outFil.textContent = String(fil);
+
+      animateCount(pos);
+
+      // Escalar columnas proporcionalmente al largo real (máx. 24 columnas visuales)
+      const cols = Math.min(bays, 24);
+      renderRackElevation(cols, niv, pas, bays);
+    }
+
+    [inputL, inputA, inputH].forEach((el) => {
+      el.addEventListener("input", calculate, { passive: true });
+    });
+
+    calculate();
+  })();
+</script>
