@@ -14,11 +14,7 @@ export function makeRnd(seed = 7) {
   };
 }
 
-/**
- * Corre `update(t, dt)` en cada frame solo cuando el elemento está en pantalla,
- * la pestaña está visible y el usuario no pidió reducir movimiento.
- * Con movimiento reducido dibuja un solo cuadro en `staticT`.
- */
+
 export function runLoop(
   root: HTMLElement,
   update: (t: number, dt: number) => void,
