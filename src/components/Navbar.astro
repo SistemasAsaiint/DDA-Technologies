@@ -1,0 +1,237 @@
+---
+import logo from "../assets/logo/logo.png";
+import PrimaryButton from "../components/buttons/PimaryButton.astro";
+
+interface NavigationLink {
+    label: string;
+    href: string;
+    current?: boolean;
+}
+
+interface Props {
+    brand?: string;
+    links?: NavigationLink[];
+    id?: string;
+}
+
+const {
+    links = [
+        { label: "Inicio", href: "/" },
+        { label: "Soluciones", href: "#soluciones" },
+        { label: "Nosotros", href: "#nosotros" },
+        { label: "Proceso", href: "#procesos" },
+        { label: "Calculadora", href: "#calculadora" },
+    ],
+    id = "primary-navigation",
+} = Astro.props;
+---
+
+<style>
+    @media (max-width: 47.999rem) {
+        [data-site-menu] {
+            transform-origin: top;
+            animation: menu-enter 220ms ease both;
+        }
+
+        [data-site-menu].menu-closing {
+            animation: menu-exit 180ms ease both;
+        }
+
+        @keyframes menu-enter {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes menu-exit {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-8px) scale(0.98);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-site-menu],
+            [data-site-menu].menu-closing {
+                animation: none;
+            }
+        }
+    }
+</style>
+
+<header class="sticky top-0 z-50 border-b border-soft/30 bg-dark-blue">
+    <div class="page-container relative flex flex-wrap items-center justify-between py-3">
+        
+        <a
+            href="/"
+            class="flex h-8 w-40 items-center justify-center p-2 tracking-tight"
+            aria-label="Inicio"
+        >
+            <img src={logo.src} alt="Logo" class="h-auto w-full" />
+        </a>
+
+        <button
+            type="button"
+            class="inline-flex size-11 items-center justify-center rounded-lg border border-soft/40 text-secondary-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:hidden"
+            aria-controls={id}
+            aria-expanded="false"
+            aria-label="Abrir navegación"
+            data-menu-trigger
+        >
+            <svg
+                data-menu-icon
+                class="size-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+        </button>
+
+        <!-- Navegación -->
+        <nav
+            id={id}
+            aria-label="Navegación principal"
+            class="absolute top-full hidden w-[90%] mt-5 flex-col justify-center items-center gap-3 rounded-xl border border-soft/30 bg-dark-blue p-5 text-secondary-foreground shadow-xl md:static md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+            data-site-menu
+        >
+            <ul class="m-0 flex list-none flex-col gap-3 p-0 md:flex-row md:items-center md:gap-8">
+                {links.map((link) => (
+                    <li>
+                        <a
+                            href={link.href}
+                            aria-current={link.current ? "page" : undefined}
+                            class="relative inline-block py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0 after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-primary after:transition-[width] after:duration-200 after:content-[''] hover:after:w-full"
+                        >
+                            {link.label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+
+            <!-- Separador móvil -->
+            <div class="h-0.5 w-full bg-accent md:hidden"></div>
+
+            <!-- CTA -->
+            <div class="mt-1 md:mt-0">
+                <PrimaryButton href="#contacto" text="Solicitar información" />
+            </div>
+        </nav>
+    </div>
+</header>
+
+<script>
+    document
+        .querySelectorAll<HTMLElement>("[data-menu-trigger]")
+        .forEach((trigger) => {
+            const header = trigger.closest("header");
+            const menu = header?.querySelector<HTMLElement>("[data-site-menu]");
+
+            if (!menu) return;
+
+            const icon =
+                trigger.querySelector<SVGSVGElement>("[data-menu-icon]");
+            const desktop = window.matchMedia("(min-width: 48rem)");
+
+            const closeMenu = () => {
+                if (menu.classList.contains("hidden")) return;
+
+                menu.classList.add("menu-closing");
+                trigger.setAttribute("aria-expanded", "false");
+                trigger.setAttribute("aria-label", "Abrir navegación");
+
+                if (icon) {
+                    icon.innerHTML =
+                        '<path d="M4 6h16M4 12h16M4 18h16"></path>';
+                }
+
+                menu.addEventListener(
+                    "animationend",
+                    () => {
+                        menu.classList.add("hidden");
+                        menu.classList.remove("menu-closing");
+                    },
+                    { once: true },
+                );
+            };
+
+            const openMenu = () => {
+                menu.classList.remove("hidden", "menu-closing");
+
+                // Reinicia la animación de entrada.
+                void menu.offsetWidth;
+
+                trigger.setAttribute("aria-expanded", "true");
+                trigger.setAttribute("aria-label", "Cerrar navegación");
+
+                if (icon) {
+                    icon.innerHTML = '<path d="m18 6-12 12M6 6l12 12"></path>';
+                }
+            };
+
+            // Abrir y cerrar desde el botón.
+            trigger.addEventListener("click", () => {
+                const isOpen = trigger.getAttribute("aria-expanded") === "true";
+
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            // Cerrar al hacer clic fuera del navbar.
+            document.addEventListener("click", (event) => {
+                if (desktop.matches) return;
+
+                const target = event.target;
+
+                if (
+                    target instanceof Node &&
+                    !header?.contains(target) &&
+                    trigger.getAttribute("aria-expanded") === "true"
+                ) {
+                    closeMenu();
+                }
+            });
+
+            // Cerrar al seleccionar un enlace.
+            menu.addEventListener("click", (event) => {
+                if (
+                    event.target instanceof Element &&
+                    event.target.closest("a") &&
+                    !desktop.matches
+                ) {
+                    closeMenu();
+                }
+            });
+
+            // Adaptación al cambiar de tamaño de pantalla.
+            desktop.addEventListener("change", (event) => {
+                if (event.matches) {
+                    menu.classList.remove("hidden", "menu-closing");
+                    trigger.setAttribute("aria-expanded", "false");
+                    trigger.setAttribute("aria-label", "Abrir navegación");
+                } else {
+                    closeMenu();
+                }
+            });
+
+            closeMenu();
+        });
+</script>

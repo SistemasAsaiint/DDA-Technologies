@@ -6,6 +6,7 @@
   font-display: swap;
 }
 
+
 @font-face {
   font-family: 'Creato Display';
   src: url('/fonts/CreatoDisplay-Medium.woff2') format('woff2');
@@ -69,11 +70,34 @@
   --color-primary-foreground: #FFFFFF;
   --color-secondary: #001F6B;
   --color-secondary-foreground: #FFFFFF;
+  --color-dark-blue: #061442;
   --color-accent: #FFC107;
   --color-neutral: #B3B3B3;
   --color-muted: #8790AD;
   --color-soft: #8DA0D2;
+  --color-primary-text: #DCE3F7;
 
   --font-sans: "Creato Display", sans-serif;
 
+}
+
+@layer components {
+  .page-container {
+    width: 100%;
+    max-width: var(--container-7xl);
+    margin-inline: auto;
+    padding-inline: calc(var(--spacing) * 4);
+  }
+
+  @media (min-width: 40rem) {
+    .page-container {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page-container {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
 }

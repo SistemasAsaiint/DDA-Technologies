@@ -1,0 +1,146 @@
+---
+// Proceso.astro
+interface Step {
+  title: string;
+  description: string;
+}
+
+const steps: Step[] = [
+  {
+    title: "Diagnóstico",
+    description: "Medimos tu flujo, tu carga y tus cuellos de botella.",
+  },
+  {
+    title: "Diseño",
+    description: "Proponemos layout, equipo y sistemas sobre tus números.",
+  },
+  {
+    title: "Implementación",
+    description: "Instalamos y ponemos en marcha sin detener tu operación.",
+  },
+  {
+    title: "Soporte",
+    description: "Damos seguimiento y ajustamos conforme creces.",
+  },
+];
+---
+
+<section
+  id="proceso"
+  class="overflow-hidden bg-dark-blue py-16 text-primary-text sm:py-20"
+>
+  <div class="page-container">
+    <!-- Título -->
+    <div class="max-w-3xl mb-10">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-primary-foreground">
+        De tu operación actual a una que fluye.
+      </h2>
+    </div>
+
+    <!-- Banda transportadora decorativa -->
+    <div
+      class="relative w-full h-3 bg-secondary/60 rounded-full overflow-hidden mb-12 border border-soft/20"
+      aria-hidden="true"
+    >
+      <div class="flex items-center justify-around w-full h-full">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <span
+            style={`--i:${i}; animation-delay: calc(var(--i) * 0.25s);`}
+            class="w-6 h-1.5 rounded-sm bg-primary animate-pulse"
+          />
+        ))}
+      </div>
+    </div>
+
+   
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-0">
+      {steps.map((step, index) => {
+        const isFirst = index === 0;
+        const isLast = index === steps.length - 1;
+
+        return (
+          <div
+            class:list={[
+              "group relative flex flex-col justify-center transition-transform duration-300 hover:-translate-y-1",
+              
+              !isFirst && "lg:-ml-5",
+            ]}
+          >
+            
+            <div
+              class:list={[
+                "relative h-full flex flex-col justify-between p-6 sm:p-7 transition-colors duration-300",
+                
+                isFirst && "arrow-first",
+                !isFirst && !isLast && "arrow-middle",
+                isLast && "arrow-last",
+                
+                "bg-secondary text-secondary-foreground hover:bg-primary",
+              ]}
+            >
+          
+              <div>
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold bg-primary group-hover:bg-secondary text-primary-foreground">
+                    0{index + 1}
+                  </span>
+                  <h3 class="text-xl font-bold tracking-tight text-primary-foreground">
+                    {step.title}
+                  </h3>
+                </div>
+
+                <p class="text-sm leading-relaxed text-primary-text">
+                  {step.description}
+                </p>
+              </div>
+
+              <div class="mt-5 h-1 w-10 rounded-full transition-all duration-300 group-hover:w-16 bg-primary group-hover:bg-secondary" />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .arrow-first,
+  .arrow-middle,
+  .arrow-last {
+    border-radius: 0.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .arrow-first {
+      border-radius: 0.75rem 0 0 0.75rem;
+      padding-right: 2.5rem;
+      clip-path: polygon(
+        0% 0%,
+        calc(100% - 1.5rem) 0%,
+        100% 50%,
+        calc(100% - 1.5rem) 100%,
+        0% 100%
+      );
+    }
+
+    .arrow-middle {
+      border-radius: 0;
+      padding-left: 2.75rem;
+      padding-right: 2.5rem;
+      clip-path: polygon(
+        0% 0%,
+        calc(100% - 1.5rem) 0%,
+        100% 50%,
+        calc(100% - 1.5rem) 100%,
+        0% 100%,
+        1.5rem 50%
+      );
+    }
+
+    .arrow-last {
+      border-radius: 0 0.75rem 0.75rem 0;
+      padding-left: 2.75rem;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 1.5rem 50%);
+    }
+  }
+</style>
