@@ -13,9 +13,9 @@ const {
 
 <section 
   id="contacto" 
-  class="bg-secondary text-primary-text py-16 px-6 sm:py-20 sm:px-10 lg:py-28 lg:px-16 relative overflow-hidden"
+  class="relative overflow-hidden bg-secondary py-16 text-primary-text sm:py-20 lg:py-28"
 >
-  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 lg:gap-20 items-start">
+  <div class="page-container grid grid-cols-1 items-start gap-12 md:gap-16 lg:grid-cols-12 lg:gap-20">
     
     <!-- Columna Izquierda: Identidad e Información de Contacto -->
     <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
@@ -82,7 +82,7 @@ const {
     </div>
 
     <!-- Columna Derecha: Formulario -->
-    <div class="lg:col-span-7 bg-dark-blue/40 border border-dark-blue p-6 sm:p-10 md:p-12 rounded-2xl">
+    <div class="lg:col-span-7 rounded-2xl border border-dark-blue bg-dark-blue/40 p-6 sm:p-10 lg:p-12">
       <form id="contact-form" data-email={targetEmail} class="grid gap-6 sm:gap-7">
         
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
