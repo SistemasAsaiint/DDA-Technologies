@@ -6,10 +6,10 @@ const initialJob = jobs[0];
 
 <section
     id="soluciones"
-    class="w-full px-5 py-16 md:px-10 lg:px-16 bg-dark-blue"
+    class="w-full bg-dark-blue py-16 sm:py-20"
     data-solutions
 >
-    <div class="mx-auto w-full max-w-7xl">
+    <div class="page-container">
         <h2 class="mb-8 text-3xl font-bold text-primary-foreground md:text-4xl">
             Cada metro de tu almacén, trabajando.
         </h2>
@@ -37,17 +37,17 @@ const initialJob = jobs[0];
                    justify-between gap-3 border-b border-white/20
                    px-2 py-5 text-left text-xl font-black tracking-tight
                    text-primary-foreground/60 transition-all duration-300
-                   hover:text-accent
+                   hover:text-primary
                    aria-selected:border-white
                    aria-selected:bg-white/10
                    aria-selected:pl-6
-                   aria-selected:text-accent
+                   aria-selected:text-primary
                    focus-visible:outline-2
                    focus-visible:outline-offset-2
-                   focus-visible:outline-accent
+                   focus-visible:outline-primary
                    touch-manipulation
                    aria-selected:border-l-8
-                   aria-selected:border-l-accent"
+                   aria-selected:border-l-primary"
                     >
                         <span>{job.buttonTitle}</span>
 
@@ -68,14 +68,14 @@ const initialJob = jobs[0];
                 aria-labelledby={`tab-${initialJob.id}`}
                 aria-live="polite"
                 class="relative isolate min-h-85 overflow-hidden rounded-xl
-               bg-primary-foreground p-7 text-secondary
-               md:p-10 lg:p-12"
+               bg-primary-foreground p-6 text-secondary
+               sm:p-10 lg:p-12"
             >
                 <!-- Decoración -->
                 <div
                     aria-hidden="true"
                     class="pointer-events-none absolute -bottom-12 -right-12
-                 h-56 w-56 rotate-12 opacity-20"
+                 h-56 w-56 rotate-12 opacity-20 bg-primary"
                 >
                     <div class="h-full w-full border-18 border-secondary"></div>
                 </div>

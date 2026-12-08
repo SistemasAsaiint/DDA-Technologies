@@ -11,7 +11,7 @@ const { id = "calculadora" } = Astro.props;
   class="bg-dark-blue py-16 text-primary-foreground sm:py-20"
   aria-labelledby={`${id}-title`}
 >
-  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+  <div class="page-container">
     <h2
       id={`${id}-title`}
       class="max-w-2xl text-3xl md:text-5xl font-bold tracking-tight text-primary-foreground sm:text-4xl"
@@ -114,7 +114,7 @@ const { id = "calculadora" } = Astro.props;
 
       <!-- Panel de resultados -->
       <div
-        class="relative overflow-hidden rounded-2xl bg-secondary p-6 text-primary-foreground-foreground shadow-xl ring-1 ring-soft/25 sm:p-10"
+        class="relative overflow-hidden rounded-2xl bg-secondary p-6 text-primary-foreground-foreground shadow-xl ring-1 ring-soft/25 sm:p-10 lg:p-12"
       >
         <div
           class="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-primary/15 blur-3xl"
