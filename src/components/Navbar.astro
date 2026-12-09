@@ -24,6 +24,17 @@ const {
     ],
     id = "primary-navigation",
 } = Astro.props;
+
+// Opciones del menú desplegable "Servicios"
+const servicios = [
+    { label: "Montacargas", href: "/montacargas" },
+    { label: "Racks", href: "/racks" },
+    { label: "Exhibidores", href: "/exhibidores" },
+    { label: "Automatización", href: "/automatizacion" },
+    { label: "Software", href: "/software" },
+    { label: "Sectores", href: "/sectores" },
+];
+const currentPath = Astro.url.pathname.replace(/\/$/, "");
 ---
 
 <style>
@@ -111,16 +122,54 @@ const {
             data-site-menu
         >
             <ul class="m-0 flex list-none flex-col gap-3 py-2 md:flex-row md:items-center md:gap-8">
-                {links.map((link) => (
-                    <li>
-                        <a
-                            href={link.href}
-                            aria-current={link.current ? "page" : undefined}
-                            class="relative inline-block py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0 after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-primary after:transition-[width] after:duration-200 after:content-[''] hover:after:w-full"
-                        >
-                            {link.label}
-                        </a>
-                    </li>
+                {links.map((link, i) => (
+                    <Fragment>
+                        <li>
+                            <a
+                                href={link.href}
+                                aria-current={link.current ? "page" : undefined}
+                                class="relative inline-block py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0 after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-primary after:transition-[width] after:duration-200 after:content-[''] hover:after:w-full"
+                            >
+                                {link.label}
+                            </a>
+                        </li>
+
+                        {i === 0 && (
+                            <li class="group relative flex flex-col items-center" data-servicios-dd>
+                                <button
+                                    type="button"
+                                    class="relative inline-flex cursor-pointer items-center gap-1 py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0"
+                                    aria-expanded="false"
+                                    aria-haspopup="true"
+                                    data-dd-btn
+                                >
+                                    Servicios
+                                    <svg data-dd-arrow class="size-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="m6 9 6 6 6-6"></path>
+                                    </svg>
+                                </button>
+
+                                <div class="hidden w-full md:absolute md:top-full md:left-1/2 md:w-auto md:-translate-x-1/2 md:pt-4 md:group-hover:block" data-dd-menu>
+                                    <ul class="m-0 mt-2 flex list-none flex-col items-center gap-1 rounded-lg bg-soft/10 p-2 md:mt-0 md:min-w-56 md:items-stretch md:rounded-xl md:border md:border-soft/30 md:bg-dark-blue md:shadow-xl">
+                                        {servicios.map((s) => (
+                                            <li>
+                                                <a
+                                                    href={s.href}
+                                                    aria-current={currentPath === s.href ? "page" : undefined}
+                                                    class:list={[
+                                                        "block whitespace-nowrap rounded-md px-4 py-2 text-base font-medium transition-colors hover:bg-soft/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary",
+                                                        currentPath === s.href && "text-primary",
+                                                    ]}
+                                                >
+                                                    {s.label}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </li>
+                        )}
+                    </Fragment>
                 ))}
             </ul>
 
@@ -234,4 +283,31 @@ const {
 
             closeMenu();
         });
+    // Desplegable de Servicios
+    document.querySelectorAll<HTMLElement>("[data-servicios-dd]").forEach((dd) => {
+        const btn = dd.querySelector<HTMLButtonElement>("[data-dd-btn]");
+        const ddMenu = dd.querySelector<HTMLElement>("[data-dd-menu]");
+        const arrow = dd.querySelector<SVGSVGElement>("[data-dd-arrow]");
+        if (!btn || !ddMenu) return;
+
+        const setOpen = (open: boolean) => {
+            ddMenu.classList.toggle("hidden", !open);
+            arrow?.classList.toggle("rotate-180", open);
+            btn.setAttribute("aria-expanded", String(open));
+        };
+
+        btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            setOpen(btn.getAttribute("aria-expanded") !== "true");
+        });
+        document.addEventListener("click", (event) => {
+            if (event.target instanceof Node && !dd.contains(event.target)) setOpen(false);
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setOpen(false);
+        });
+        ddMenu.addEventListener("click", (event) => {
+            if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+        });
+    });
 </script>
