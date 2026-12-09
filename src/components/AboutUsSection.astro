@@ -1,5 +1,12 @@
 ---
-import StaticTags from '../components/buttons/StaticTags.astro';
+import year from '../assets/resources/2021-1.webp';
+import year2 from '../assets/resources/2021-2.webp';
+import year3 from '../assets/resources/2021-3.webp';
+import year4 from '../assets/resources/2021-4.webp';
+import year5 from '../assets/resources/2021-5.webp';
+import year6 from '../assets/resources/2021-6.webp';
+import year7 from '../assets/resources/2021-6.webp';
+import StaticTags from "../components/buttons/StaticTags.astro";
 const values = [
   "Innovación",
   "Inteligencia",
@@ -23,9 +30,16 @@ const values = [
         </span>
         <div
           aria-label="Desde 2021"
-          class="year-outline mt-1 select-none font-black leading-[0.82] tracking-[-0.06em] text-[clamp(4.75rem,15vw,11.5rem)]"
+          class="year-outline flex flex-col justify-center items-center mt-1 select-none font-black leading-[0.82] tracking-[-0.06em] text-[clamp(4.75rem,15vw,11.5rem)]"
         >
-          2021
+        2021
+          <!-- <img src={year.src} class="w-full h-auto">
+          <img src={year2.src} class="w-full h-auto">
+          <img src={year3.src} class="w-full h-auto">
+          <img src={year4.src} class="w-full h-auto">
+          <img src={year5.src} class="w-full h-auto"> 
+          <img src={year6.src} class="w-full h-auto">
+          <img src={year7.src} class="w-full h-auto"> -->
         </div>
       </div>
 
@@ -38,28 +52,53 @@ const values = [
         </h2>
 
         <p class="max-w-[62ch] text-base leading-relaxed text-primary-text">
-          DDA Technologies nace de Diseño y Desarrollo Advanteq México: un equipo de profesionales que construye sistemas con un mismo estándar, eficiencia logística real. Integramos inteligencia artificial en nuestros procesos de diseño y desarrollo, y también para nuestros clientes.
+          DDA Technologies nace de Diseño y Desarrollo Advanteq México: un
+          equipo de profesionales que construye sistemas con un mismo estándar,
+          eficiencia logística real. Integramos inteligencia artificial en
+          nuestros procesos de diseño y desarrollo, y también para nuestros
+          clientes.
         </p>
 
         <ul class="flex flex-wrap gap-2.5 pt-2" aria-label="Valores">
-                <StaticTags items={values}/>
+          <StaticTags items={values} />
         </ul>
       </div>
     </div>
 
     <div class="mt-14 grid grid-cols-1 gap-6 border-t border-soft/25 pt-10 md:grid-cols-2 md:gap-8">
-      <article class="rounded-md bg-white/4 p-6 border border-soft/20">
-        <h3 class="text-xl font-black tracking-tight text-accent">Misión</h3>
-        <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text">
-          Desarrollar soluciones tecnológicas e industriales que optimicen la operación, productividad y crecimiento de las empresas, integrando ingeniería, software, automatización y análisis de datos.
-        </p>
+
+      <article class="relative overflow-hidden rounded-md bg-white/4 p-6 border border-soft/20 ease-in-out group">
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 -left-6 w-[140%] -translate-x-full skew-x-[-24deg] bg-accent transition-transform duration-800 ease-out group-hover:translate-x-0"
+        />
+        <div class="relative z-10">
+          <h3 class="text-xl font-black tracking-tight text-accent group-hover:text-secondary">
+            Misión
+          </h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text group-hover:text-secondary">
+            Desarrollar soluciones tecnológicas e industriales que optimicen la
+            operación, productividad y crecimiento de las empresas, integrando
+            ingeniería, software, automatización y análisis de datos.
+          </p>
+        </div>
       </article>
 
-      <article class="rounded-md bg-white/4 p-6 border border-soft/20">
-        <h3 class="text-xl font-black tracking-tight text-accent">Visión</h3>
-        <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text">
-          Ser la empresa mexicana de referencia en tecnología aplicada a la industria, con un ecosistema de soluciones inteligentes para almacenes, centros de distribución y procesos productivos.
-        </p>
+      <article class="relative overflow-hidden rounded-md bg-white/4 p-6 border border-soft/20 ease-in-out group">
+        <span
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 -left-6 w-[140%] -translate-x-full skew-x-[-24deg] bg-accent transition-transform duration-800 ease-out group-hover:translate-x-0"
+        />
+        <div class="relative z-10">
+          <h3 class="text-xl font-black tracking-tight text-accent group-hover:text-secondary">
+            Visión
+          </h3>
+          <p class="mt-2.5 text-[0.95rem] leading-relaxed text-primary-text group-hover:text-secondary">
+            Ser la empresa mexicana de referencia en tecnología aplicada a la
+            industria, con un ecosistema de soluciones inteligentes para
+            almacenes, centros de distribución y procesos productivos.
+          </p>
+        </div>
       </article>
     </div>
   </div>
@@ -71,3 +110,4 @@ const values = [
     -webkit-text-stroke: 2px var(--color-soft);
   }
 </style>
+

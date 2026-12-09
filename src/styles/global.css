@@ -100,4 +100,14 @@
       padding-inline: calc(var(--spacing) * 8);
     }
   }
+
+  .mq__item::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 1.1em;
+    background-color: var(--color-secondary);
+    transform: skewX(-28deg);
+    margin: 0 clamp(22px, 3vw, 44px);
+  }
 }

@@ -1,0 +1,70 @@
+---
+
+---
+
+
+
+<div
+  class="mq mq--anime relative z-3 my-3.5 overflow-hidden whitespace-nowrap border-y-[6px] border-primary bg-accent text-secondary font-sans shadow-[0_10px_28px_rgba(0,0,0,0.14)] -skew-y-[1.2deg]"
+  aria-hidden="true"
+>
+  <div
+    id="mqAnimeTrack"
+    class="mq__track inline-flex items-center py-2.5 will-change-transform"
+  >
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Ingeniería</span>
+    <span class="mq__item mq__item--pulse inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Innovación</span>
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Eficiencia</span>
+
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Ingeniería</span>
+    <span class="mq__item mq__item--pulse inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Innovación</span>
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Eficiencia</span>
+
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Ingeniería</span>
+    <span class="mq__item mq__item--pulse inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Innovación</span>
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Eficiencia</span>
+
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Ingeniería</span>
+    <span class="mq__item mq__item--pulse inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Innovación</span>
+    <span class="mq__item inline-flex items-center text-[clamp(1.6rem,4vw,3rem)] font-bold tracking-[-0.015em]">Eficiencia</span>
+  </div>
+</div>
+
+<script>
+  import { animate, stagger } from "animejs";
+
+  const track = document.getElementById("mqAnimeTrack") as HTMLElement | null;
+  const container = track?.closest(".mq--anime") as HTMLElement | null;
+
+  if (track) {
+    const highlights = track.querySelectorAll(".mq__item--pulse");
+
+    const marqueeAnim = animate(track, {
+      translateX: ["0%", "-50%"],
+      duration: 24000,
+      ease: "linear",
+      loop: true,
+    });
+
+    const pulseAnim = highlights.length
+      ? animate(highlights, {
+          scale: [1, 1.06, 1],
+          color: ["var(--navy)", "var(--orange)", "var(--navy)"],
+          delay: stagger(900),
+          duration: 1300,
+          ease: "inOutQuad",
+          loop: true,
+        })
+      : null;
+
+    container?.addEventListener("mouseenter", () => {
+      marqueeAnim.speed = 0.2;
+      if (pulseAnim) pulseAnim.speed = 0.2;
+    });
+
+    container?.addEventListener("mouseleave", () => {
+      marqueeAnim.speed = 1;
+      if (pulseAnim) pulseAnim.speed = 1;
+    });
+  }
+</script>
