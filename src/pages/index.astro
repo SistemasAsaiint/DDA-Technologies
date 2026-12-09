@@ -7,11 +7,24 @@ import Flow from "../components/Flow.astro";
 import Calculator from '../components/Calculator.astro';
 import Contact from '../components/Contact.astro';
 import Banner from '../components/Banner.astro';
+import ForkliftIsometric  from '../components/animations/ForkliftIsometric.astro';
 ---
 
 <Layout>
 
-	<Hero />
+	<Hero
+		title="Eficiencia"
+		titleSpan="logística real."
+		description=""
+		breadcrumbs={[
+			{ label: 'Inicio', href: '/' },
+		]}
+		primaryCta={{text: 'Conocer soluciones', href:'#soluciones'}}
+		secondaryCta={{text: 'Contáctanos', href: '#contacto'}}
+	>
+		<ForkliftIsometric slot="animation" />
+	</Hero>
+
 	<Banner />
 	<JobsSection />
 	<AboutUsSection />
