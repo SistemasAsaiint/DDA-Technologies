@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InfoPagesSection  from "../components/InfoPagesSection.astro";
+import Hero from "../components/Hero.astro"
+import MontacargasScene from "../components/animations/MontacargasScene.astro"
+
+const FeatureItem = [
+  {
+    title: "Contrapesado eléctrico",
+    description: "Silencioso y sin emisiones, para trabajo en interiores y turnos largos con plan de carga.",
+  },
+  {
+    title: "Retráctil",
+    description: "Alcanza altura en pasillos angostos para aprovechar todo el rack. ",
+  },
+  {
+    title: "Transpaleta eléctrica",
+    description: "Movimiento horizontal de tarimas en tramos cortos, recibo y embarque.",
+  },
+  {
+    title: "Contrapesado de combustión",
+    description: "Tracción y autonomía para patios, rampas y operación en exteriores."
+  },
+  {
+    title: "Apilador",
+    description: "Elevación media y maniobras de surtido con una inversión menor."
+  },
+  {
+    title: "Baterías y cargadores",
+    description: "Dimensionamos el esquema de carga para que el equipo no se detenga."
+  }
+];
+---
+
+<Layout>
+    <Hero
+        title="Montacargas"
+        titleSpan=""
+        description="Equipos para mover, apilar y surtir con la capacidad, la altura y la autonomía que exige tu turno."
+        breadcrumbs={[
+            { label: 'Inicio', href: '/' },
+            { label:  'Montacargas'}
+        ]}
+        primaryCta={{text: 'Conocer soluciones', href:'#soluciones'}}
+		secondaryCta={{text: 'Contáctanos', href: '#contacto'}}
+    >
+        <MontacargasScene slot="animation" />
+    </Hero>
+   <InfoPagesSection 
+        heading="Características operativas"
+        
+        items={FeatureItem}
+   /> 
+</Layout>
