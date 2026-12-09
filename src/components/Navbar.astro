@@ -135,7 +135,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                         </li>
 
                         {i === 0 && (
-                            <li class="group relative flex flex-col items-center" data-servicios-dd>
+                            <li class="group relative flex flex-col" data-servicios-dd>
                                 <button
                                     type="button"
                                     class="relative inline-flex cursor-pointer items-center gap-1 py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0"
@@ -149,15 +149,15 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                                     </svg>
                                 </button>
 
-                                <div class="hidden w-full md:absolute md:top-full md:left-1/2 md:w-auto md:-translate-x-1/2 md:pt-4 md:group-hover:block" data-dd-menu>
-                                    <ul class="m-0 mt-2 flex list-none flex-col items-center gap-1 rounded-lg bg-soft/10 p-2 md:mt-0 md:min-w-56 md:items-stretch md:rounded-xl md:border md:border-soft/30 md:bg-dark-blue md:shadow-xl">
+                                <div class="hidden w-full md:absolute md:top-full md:left-1/2 md:w-auto md:-translate-x-1/2 md:pt-4 md:group-hover:block transition-all duration-300" data-dd-menu>
+                                    <ul class="m-0 mt-2 flex list-none flex-col gap-1 rounded-lg bg-soft/10 p-2 md:mt-0 md:min-w-56 md:items-stretch md:rounded-xl md:border md:border-soft/30 md:bg-dark-blue md:shadow-xl">
                                         {servicios.map((s) => (
                                             <li>
                                                 <a
                                                     href={s.href}
                                                     aria-current={currentPath === s.href ? "page" : undefined}
                                                     class:list={[
-                                                        "block whitespace-nowrap rounded-md px-4 py-2 text-base font-medium transition-colors hover:bg-soft/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary",
+                                                        "block whitespace-nowrap rounded-md px-4 py-2 text-base font-medium transition-colors hover:bg-soft/10 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary ease-in-out duration-300",
                                                         currentPath === s.href && "text-primary",
                                                     ]}
                                                 >
