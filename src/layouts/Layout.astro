@@ -2,6 +2,18 @@
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
+
+interface NavigationLink {
+	label: string;
+	href: string;
+	current?: boolean;
+}
+
+interface Props {
+	navigationLinks?: NavigationLink[];
+}
+
+const { navigationLinks } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" class="scroll-smooth">
@@ -14,7 +26,7 @@ import "../styles/global.css";
 		<title>DDA Technologies</title>
 	</head>
 	<body class="bg-secondary">
-		<Navbar />
+		<Navbar links={navigationLinks} />
 		<slot />
 		<Footer />
 	</body>

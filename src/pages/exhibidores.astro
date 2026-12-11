@@ -11,9 +11,16 @@ import ExhibidoresScene from "../components/animations/ExhibidoresScene.astro";
 import exhibInfo from "../data/InfoPages/exhibInfo.json";
 import exhibFaq from "../data/FAQ/exhib-faq.json";
 import exhibJobs from "../data/jobsExhib.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#exhibInfo" },
+    { label: "Aplicaciones", href: "#jobExhib" },
+    { label: "Preguntas frecuentes", href: "#faq-exhib" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
 
     <Hero
         title="Exhibidores"

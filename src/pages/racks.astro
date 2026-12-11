@@ -11,9 +11,16 @@ import RacksScene from "../components/animations/RacksScene.astro";
 import rackInfo from "../data/InfoPages/racksInfo.json";
 import rackFaq from "../data/FAQ/rack-faq.json";
 import rackJobs from "../data/jobsRacks.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#racksInfo" },
+    { label: "Opciones de almacenaje", href: "#jobRack" },
+    { label: "Preguntas frecuentes", href: "#faq-racks" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
 
     <Hero 
         title="Racks y "

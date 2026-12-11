@@ -11,9 +11,16 @@ import ServicioScene from "../components/animations/ServicioScene.astro";
 import serviInfo from "../data/InfoPages/serviInfo.json";
 import serviFaq from "../data/FAQ/servi-faq.json";
 import serviJobs from "../data/jobsservi.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Alcance del servicio", href: "#servi-info" },
+    { label: "Mantenimiento", href: "#servi-jobs" },
+    { label: "Preguntas frecuentes", href: "#servi-faq" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
 
     <Hero
         title="Servicio y"

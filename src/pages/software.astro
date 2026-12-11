@@ -11,9 +11,16 @@ import SoftwareScene from "../components/animations/SoftwareScene.astro";
 import softwInfo from "../data/InfoPages/softwInfo.json";
 import softwFaq from "../data/FAQ/softw-faq.json";
 import softJobs from "../data/jobsSoftw.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Funcionalidades", href: "#softw-info" },
+    { label: "Soluciones", href: "#softw-job" },
+    { label: "Preguntas frecuentes", href: "#softw-faq" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
 
     <Hero
         title="Software y"

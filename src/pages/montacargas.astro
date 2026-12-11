@@ -12,9 +12,15 @@ import montaFaq from "../data/FAQ/monta-faq.json";
 import montaInfo from "../data/InfoPages/montaInfo.json";
 import montaJobs from "../data/jobsMonta.json";
 
+const navigationLinks = [
+  { label: "Inicio", href: "/" },
+  { label: "Características", href: "#jobsMonta" },
+  { label: "Opciones de operación", href: "#selector-operacion" },
+  { label: "Preguntas frecuentes", href: "#faq-monta" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
   <Hero
     title="Montacargas"
     titleSpan=""

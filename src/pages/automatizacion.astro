@@ -11,9 +11,16 @@ import AutomatizaciinScene from "../components/animations/AutomatizacionScene.as
 import autoInfo from "../data/InfoPages/autoInfo.json";
 import autoFaq from "../data/FAQ/auto-faq.json";
 import autoJobs from "../data/jobsAuto.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#autoInfo" },
+    { label: "Retos operativos", href: "#autoJobs" },
+    { label: "Preguntas frecuentes", href: "#autoFaq" },
+];
 ---
 
-<Layout>
+<Layout navigationLinks={navigationLinks}>
 
     <Hero
         title="Automatización"
