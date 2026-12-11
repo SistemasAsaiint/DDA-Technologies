@@ -20,7 +20,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Automatización logística e industrial | DDA Technologies"
+    description="Automatiza el flujo de materiales con transportadores, clasificación, paletizado e integración con sistemas de almacén y ERP."
+>
 
     <Hero
         title="Automatización"
@@ -30,7 +34,7 @@ const navigationLinks = [
             { label: "Inicio", href: "/"},
             { label: "Automatización" }
         ]}
-        primaryCta={{text: "Caracteristicas", href: "#autoInfo"}}
+        primaryCta={{text: "Características", href: "#autoInfo"}}
         secondaryCta={{text: "Hablemos", href: "#contacto"}}
     >
             <AutomatizaciinScene slot="animation" />

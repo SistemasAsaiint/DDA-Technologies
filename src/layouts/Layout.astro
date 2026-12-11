@@ -11,19 +11,30 @@ interface NavigationLink {
 
 interface Props {
 	navigationLinks?: NavigationLink[];
+	title: string;
+	description: string;
 }
 
-const { navigationLinks } = Astro.props;
+const { navigationLinks, title, description } = Astro.props;
+const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="es-MX" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/dda-2.svg" sizes="32x32" />
 		<link rel="icon" href="/dda-2.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>DDA Technologies</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_MX" />
+		<meta property="og:site_name" content="DDA Technologies" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl.href} />}
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl.href} />}
 	</head>
 	<body class="bg-secondary">
 		<Navbar links={navigationLinks} />

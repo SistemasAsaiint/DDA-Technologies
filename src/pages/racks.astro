@@ -20,7 +20,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Racks industriales y almacenaje | DDA Technologies"
+    description="Diseñamos sistemas de racks industriales para aprovechar el espacio y organizar tarimas, cargas largas y productos de alta rotación."
+>
 
     <Hero 
         title="Racks y "
@@ -29,7 +33,7 @@ const navigationLinks = [
         breadcrumbs={[
             {label: "Inicio", href: "/"}, {label: "Racks"}
         ]}
-        primaryCta={{text: "Caracteristicas", href:"#racksInfo"}}
+        primaryCta={{text: "Características", href:"#racksInfo"}}
         secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
     >
         <RacksScene slot="animation" />
@@ -37,7 +41,7 @@ const navigationLinks = [
 
     <InfoPagesSection heading="Más posiciones en la misma nave." items={rackInfo} sectionId="racksInfo" />
 
-    <DetailedJob sectionId="jobRack" heading="¿Que describe mejor tu operación?" items={rackJobs} />
+    <DetailedJob sectionId="jobRack" heading="¿Qué describe mejor tu operación?" items={rackJobs} />
 
     <FAQ sectionId="faq-racks" heading="Preguntas frecuentes" items={rackFaq} />
 

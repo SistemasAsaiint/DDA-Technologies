@@ -10,7 +10,7 @@
         {
         "id": "exhibidor-de-cabeza",
         "buttonTitle": "Cabecera o zona de promoción",
-        "subtitle": "Exhibidor de cabezera",
+        "subtitle": "Exhibidor de cabecera",
         "description": "Da visibilidad a la oferta del momento al final del pasillo.",
         "ctaText": "Contactar",
         "ctaHref": "#contacto"
@@ -18,7 +18,7 @@
         {
         "id": "caja-o-mostrador",
         "buttonTitle": "Caja o mostrador",
-        "subtitle": "Dysplay de mostrador",
+        "subtitle": "Display de mostrador",
         "description": "Pequeño, resistente y pensado para compra de impulso.",
         "ctaText": "Contactar",
         "ctaHref": "#contacto"

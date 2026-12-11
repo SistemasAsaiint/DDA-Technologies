@@ -20,7 +20,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Mantenimiento de montacargas y racks | DDA Technologies"
+    description="Mantenimiento preventivo y correctivo, inspección de racks, refacciones y capacitación para mantener tu operación segura."
+>
 
     <Hero
         title="Servicio y"
@@ -30,7 +34,7 @@ const navigationLinks = [
             { label: "Inicio", href: "/"},
             { label: "Servicios" }
         ]}
-        primaryCta={{text: "Caracteristicas", href: "#servi-info"}}
+        primaryCta={{text: "Características", href: "#servi-info"}}
         secondaryCta={{text: "Hablemos", href: "#contacto"}}
     >
             <ServicioScene slot="animation" />

@@ -18,7 +18,7 @@
     {
         "id": "",
         "buttonTitle": "Producto perecedero o con fecha",
-        "subtitle": "Flujo de gavedad",
+        "subtitle": "Flujo por gravedad",
         "description": "Garantiza la rotación primero en entrar, primero en salir sin maniobras extra.",
         "ctaText": "Contactar",
         "ctaHref": "#contacto"

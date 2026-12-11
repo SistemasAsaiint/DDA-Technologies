@@ -20,7 +20,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Exhibidores comerciales a medida | DDA Technologies"
+    description="Diseñamos exhibidores comerciales, góndolas y mobiliario a medida para tiendas, promociones y puntos de venta."
+>
 
     <Hero
         title="Exhibidores"
@@ -29,7 +33,7 @@ const navigationLinks = [
         breadcrumbs={[
             {label: "Inicio", href: "/"}, {label: "Exhibidores"}
         ]}
-        primaryCta={{text: "Caracteristicas", href:"#exhibInfo"}}
+        primaryCta={{text: "Características", href:"#exhibInfo"}}
         secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
     >
             <ExhibidoresScene slot="animation" />
@@ -37,7 +41,7 @@ const navigationLinks = [
 
     <InfoPagesSection heading="Del punto de venta a la tienda completa." items={exhibInfo} sectionId="exhibInfo" />
 
-    <DetailedJob sectionId="jobExhib" heading="¿Donde se instalará?" items={exhibJobs} />
+    <DetailedJob sectionId="jobExhib" heading="¿Dónde se instalará?" items={exhibJobs} />
 
     <FAQ sectionId="faq-exhib" heading="Preguntas frecuentes" items={exhibFaq} />
 

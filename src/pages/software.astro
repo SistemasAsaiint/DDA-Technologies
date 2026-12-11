@@ -20,7 +20,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Software logístico e IA para almacenes | DDA Technologies"
+    description="Conecta inventario, ubicaciones y sistemas de almacén con ERP, tableros e inteligencia artificial aplicada a la operación."
+>
 
     <Hero
         title="Software y"
@@ -30,7 +34,7 @@ const navigationLinks = [
             { label: "Inicio", href: "/"},
             { label: "Software" }
         ]}
-        primaryCta={{text: "Caracteristicas", href: "#softw-info"}}
+        primaryCta={{text: "Características", href: "#softw-info"}}
         secondaryCta={{text: "Hablemos", href: "#contacto"}}
     >
             <SoftwareScene slot="animation" />

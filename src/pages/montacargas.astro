@@ -20,13 +20,17 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+  navigationLinks={navigationLinks}
+  title="Montacargas y equipos para almacén | DDA Technologies"
+  description="Encuentra montacargas, transpaletas y apiladores para tu operación. Asesoría en capacidad, autonomía y mantenimiento."
+>
   <Hero
     title="Montacargas"
     titleSpan=""
     description="Equipos para mover, apilar y surtir con la capacidad, la altura y la autonomía que exige tu turno."
     breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Montacargas" }]}
-    primaryCta={{ text: "Caracteristicas", href: "#jobsMonta" }}
+    primaryCta={{ text: "Características", href: "#jobsMonta" }}
     secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
   >
     <MontacargasScene slot="animation" />

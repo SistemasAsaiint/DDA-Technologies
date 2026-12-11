@@ -19,7 +19,11 @@ const navigationLinks = [
 ];
 ---
 
-<Layout navigationLinks={navigationLinks}>
+<Layout
+    navigationLinks={navigationLinks}
+    title="Soluciones logísticas por industria | DDA Technologies"
+    description="Soluciones de logística y almacenaje para manufactura, alimentos, e-commerce, automotriz, retail y centros de distribución."
+>
 
     <Hero
         title="Sectores"
@@ -29,7 +33,7 @@ const navigationLinks = [
             { label: "Inicio", href: "/"},
             { label: "Sectores" }
         ]}
-        primaryCta={{text: "Caracteristicas", href: "#secto-info"}}
+        primaryCta={{text: "Características", href: "#secto-info"}}
         secondaryCta={{text: "Hablemos", href: "#contacto"}}
     >
             <SectoresScene slot="animation" />
