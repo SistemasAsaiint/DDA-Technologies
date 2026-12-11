@@ -14,6 +14,9 @@ interface Props {
   address?: string;
   websiteLabel?: string;
   websiteHref?: string;
+  facebookHref?: string;
+  linkedinHref?: string;
+  instagramHref?: string;
   navLinks?: NavLink[];
   companyName?: string;
 }
@@ -24,26 +27,40 @@ const {
   phoneDisplay = "+52 449 225 3456",
   phoneHref = "tel:+524492253456",
   address = "Carolina Villanueva de García 320, Cd. Industrial. 20290",
-  websiteLabel = "advanteqmexico.com",
-  websiteHref = "https://advanteqmexico.com",
+  websiteLabel = "ddatechnologies.com.mx",
+  websiteHref = "https://ddatechnologies.com.mx",
+  facebookHref = "https://www.facebook.com",
+  linkedinHref = "https://www.linkedin.com",
+  instagramHref = "https://www.instagram.com",
   companyName = "DDA Technologies",
-  navLinks = [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Soluciones", href: "#soluciones" },
-    { label: "Nosotros", href: "#nosotros" },
-    { label: "Proceso", href: "#proceso" },
-    { label: "Calculadora", href: "#calculadora" },
-  ],
 } = Astro.props;
 
 const resolvedLogoSrc = logoSrc ?? logo.src;
 const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  {
+    name: "Facebook",
+    href: facebookHref,
+    icon: "facebook",
+  },
+  {
+    name: "LinkedIn",
+    href: linkedinHref,
+    icon: "linkedin",
+  },
+  {
+    name: "Instagram",
+    href: instagramHref,
+    icon: "instagram",
+  },
+].filter((item) => Boolean(item.href));
 ---
 
 <footer class="bg-dark-blue text-primary-text border-t border-secondary">
   <div class="page-container py-14 sm:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
-      <!-- Columna 1: Marca -->
+      <!-- Columna 1: Marca y redes sociales -->
       <div class="space-y-4">
         <a
           href="#inicio"
@@ -58,6 +75,46 @@ const currentYear = new Date().getFullYear();
         <p class="text-sm sm:text-base text-soft leading-relaxed max-w-md">
           Soluciones de ingeniería, logística industrial y optimización operativa diseñadas para escalar tu planta o centro de distribución.
         </p>
+
+        {socialLinks.length > 0 && (
+          <div class="pt-1">
+            <p class="text-xs font-semibold uppercase tracking-widest text-accent mb-3">
+              Síguenos
+            </p>
+            <div class="flex items-center gap-3">
+              {socialLinks.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.name} de ${companyName}`}
+                  title={social.name}
+                  class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-accent transition-colors duration-200 motion-reduce:transition-none"
+                >
+                  {social.icon === "facebook" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  )}
+                  {social.icon === "linkedin" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect width="4" height="12" x="2" y="9" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  )}
+                  {social.icon === "instagram" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <!-- Columna 2: Ubicación y contacto -->
@@ -90,7 +147,7 @@ const currentYear = new Date().getFullYear();
             <span class="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-primary shrink-0 mt-0.5 hover:bg-primary hover:text-primary-foreground transition-colors duration-200 motion-reduce:transition-none group">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
-            <span class="leading-snug ">{address}</span>
+            <span class="leading-snug">{address}</span>
           </div>
 
           <a
@@ -124,3 +181,4 @@ const currentYear = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<!-- Diseñado y desarrollado por github.com/XRed8X -->
