@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro"
+
+import ServicioScene from "../components/animations/ServicioScene.astro";
+
+import serviInfo from "../data/InfoPages/serviInfo.json";
+import serviFaq from "../data/FAQ/servi-faq.json";
+import serviJobs from "../data/jobsservi.json";
+---
+
+<Layout>
+
+    <Hero
+        title="Servicio y"
+        titleSpan="mantenimiento"
+        description="Que tu equipo y tu rack sigan trabajando de forma segura, turno tras turno."
+        breadcrumbs={[
+            { label: "Inicio", href: "/"},
+            { label: "Servicios" }
+        ]}
+        primaryCta={{text: "Caracteristicas", href: "#servi-info"}}
+        secondaryCta={{text: "Hablemos", href: "#contacto"}}
+    >
+            <ServicioScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="" items={serviInfo} sectionId="servi-info" />
+
+    <DetailedJob heading="Operación continua y segura." items={serviJobs} sectionId="servi-jobs" />
+
+    <FAQ heading="Preguntas frecuentes" items={serviFaq} sectionId="servi-faq" />
+
+    <Contact />
+
+</Layout>

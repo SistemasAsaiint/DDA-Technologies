@@ -117,9 +117,21 @@ const hasActions = Boolean(primaryCta || secondaryCta);
         </div>
 
         {Astro.slots.has("animation") && (
-            <div class="relative z-10 w-full h-64 sm:h-80 md:h-90 lg:h-100 xl:h-105 md:w-7/12 lg:w-2/3">
+            <div class="hero-animation relative z-10 w-full h-64 sm:h-80 md:h-90 lg:h-100 xl:h-105 md:w-7/12 lg:w-2/3">
                 <slot name="animation" />
             </div>
         )}
     </div>
 </header>
+
+<style>
+    .hero-animation :global(.scene),
+    .hero-animation :global(.warehouse-demo) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+</style>

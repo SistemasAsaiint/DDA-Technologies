@@ -7,30 +7,44 @@ export interface FeatureItem {
 export interface Props {
   heading: string;
   items: FeatureItem[];
+  sectionId?: string;
   headingTag?: "h1" | "h2" | "h3";
 }
 
-const { heading, items, headingTag = "h2" } = Astro.props;
+const { heading, items, sectionId, headingTag = "h2" } = Astro.props;
 
 const Heading = headingTag;
 ---
 
-<section class="relative overflow-hidden bg-secondary py-16 text-primary-text sm:py-20 lg:py-28">
+<section
+  id={sectionId}
+  class="relative overflow-hidden bg-dark-blue py-16 text-primary-text sm:py-24"
+>
   <div class="mx-auto px-4 sm:px-6 lg:px-8">
-    <Heading class="text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-      {heading}
-    </Heading>
+    <header class="pb-6">
+      <Heading class="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
+        {heading}
+      </Heading>
+      <div
+        class="mt-6 h-px w-full bg-linear-to-r from-primary-foreground/50 via-primary-foreground/20 to-transparent"
+        aria-hidden="true"
+      ></div>
+    </header>
 
-    <div class="mt-1 h-0.5 w-full bg-accent" aria-hidden="true"></div>
-
-    <ul class="mt-8 columns-1 gap-8 md:columns-2 md:gap-12">
+    <ul class="mt-4 columns-1 gap-x-8 md:columns-2 md:gap-x-12 lg:gap-x-16">
       {items.map((item) => (
         <li class="break-inside-avoid">
-          <article class="group relative border-b border-accent px-4 py-5 transition-all duration-300 ease-in-out hover:bg-muted/20 hover:shadow-[inset_8px_0_0_var(--color-primary)]">
-            <h3 class="text-base font-semibold text-accent transition-all duration-300 ease-in-out group-hover:translate-x-2">
+          <article class="group relative overflow-hidden rounded-r-lg border-b border-primary-foreground/20 px-4 py-6 transition-colors duration-300 ease-out hover:border-primary/40 hover:bg-muted/15 sm:px-5">
+            {/* Barra lateral animada en hover */}
+            <span
+              class="absolute inset-y-0 left-0 w-1 origin-bottom scale-y-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-y-100"
+              aria-hidden="true"
+            ></span>
+
+            <h3 class="text-lg font-semibold tracking-tight text-accent transition-transform duration-300 ease-out group-hover:translate-x-2">
               {item.title}
             </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-primary-foreground transition-all duration-300 ease-in-out group-hover:translate-x-2">
+            <p class="mt-2 text-sm leading-relaxed text-primary-foreground/85 transition-transform duration-300 ease-out group-hover:translate-x-2 sm:text-base">
               {item.description}
             </p>
           </article>

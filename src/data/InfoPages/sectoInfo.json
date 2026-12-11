@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Alimentos y bebidas",
+        "description": "Rotación por fecha, higiene y flujo constante."
+    },
+    {
+        "title": "Manufactura",
+        "description": "Abasto de materia prima y salida de producto terminado."
+    },
+    {
+        "title": "E-commerce y paquetería",
+        "description": "Alto volumen de pedidos pequeños y surtido veloz."
+    },
+    {
+        "title": "Automotriz y autopartes",
+        "description": "Piezas variadas, secuencia y entrega a línea."
+    },
+    {
+        "title": "Retail y comercio",
+        "description": "Reposición, exhibición y rotación rápida."
+    },
+    {
+        "title": "Centros de distribución",
+        "description": "Recibo, almacenaje y embarque de gran escala."
+    }
+]

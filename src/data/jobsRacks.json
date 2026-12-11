@@ -1,0 +1,34 @@
+[
+    {
+        "id": "rack-selectivo",
+        "buttonTitle": "Muchas referencias, acceso a cada tarima",
+        "subtitle": "Rack selectivo",
+        "description": "Cada tarima es accesible sin mover otras; flexible y fácil de ampliar",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "drive-in ",
+        "buttonTitle": "Pocas referencias, mucho volumen",
+        "subtitle": "Drive-in",
+        "description": "Elimina pasillos para ganar densidad; funciona mejor con producto homogéneo.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "",
+        "buttonTitle": "Producto perecedero o con fecha",
+        "subtitle": "Flujo de gavedad",
+        "description": "Garantiza la rotación primero en entrar, primero en salir sin maniobras extra.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+        {
+        "id": "",
+        "buttonTitle": "Carga larga o voluminosa",
+        "subtitle": "Cantilever",
+        "description": "Brazos abiertos al frente para cargar y descargar piezas largas.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    }
+]

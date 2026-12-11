@@ -8,6 +8,7 @@ import Calculator from '../components/Calculator.astro';
 import Contact from '../components/Contact.astro';
 import Banner from '../components/Banner.astro';
 import ForkliftIsometric  from '../components/animations/ForkliftIsometric.astro';
+import Jobs from "../data/jobs.json";
 ---
 
 <Layout>
@@ -26,7 +27,11 @@ import ForkliftIsometric  from '../components/animations/ForkliftIsometric.astro
 	</Hero>
 
 	<Banner />
-	<JobsSection />
+	<JobsSection 
+		sectionId = "soluciones"
+		heading = "Nuestros servicios"
+		items = {Jobs}
+	/>
 	<AboutUsSection />
 	<Flow />
 	<Calculator />

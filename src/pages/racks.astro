@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro";
+
+import RacksScene from "../components/animations/RacksScene.astro";
+
+import rackInfo from "../data/InfoPages/racksInfo.json";
+import rackFaq from "../data/FAQ/rack-faq.json";
+import rackJobs from "../data/jobsRacks.json";
+---
+
+<Layout>
+
+    <Hero 
+        title="Racks y "
+        titleSpan="almacenaje"
+        description="Sistemas de almacenaje dimensionados sobre tu carga, tu altura libre y la forma en que rota tu producto."
+        breadcrumbs={[
+            {label: "Inicio", href: "/"}, {label: "Racks"}
+        ]}
+        primaryCta={{text: "Caracteristicas", href:"#racksInfo"}}
+        secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
+    >
+        <RacksScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Más posiciones en la misma nave." items={rackInfo} sectionId="racksInfo" />
+
+    <DetailedJob sectionId="jobRack" heading="¿Que describe mejor tu operación?" items={rackJobs} />
+
+    <FAQ sectionId="faq-racks" heading="Preguntas frecuentes" items={rackFaq} />
+
+    <Contact />
+
+</Layout>

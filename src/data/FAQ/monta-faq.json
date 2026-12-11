@@ -1,0 +1,10 @@
+[
+  {
+    "question": "¿Cómo sé qué capacidad necesito?",
+    "answer": "Partimos de la tarima más pesada, la altura del último nivel y el centro de carga. Con eso dimensionamos con margen de seguridad."
+  },
+  {
+    "question": "¿Me ayudan a elegir entre eléctrico y combustión?",
+    "answer": "Sí. Revisamos dónde trabajará, cuántas horas por turno y qué infraestructura de carga tienes."
+  }
+]

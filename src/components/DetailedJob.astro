@@ -1,0 +1,289 @@
+---
+import PrimaryButton from "../components/buttons/PimaryButton.astro";
+
+export interface SolutionOption {
+  id: string;
+  buttonTitle: string;
+  subtitle: string;
+  description: string;
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+export interface Props {
+  items: SolutionOption[];
+  sectionId: string;
+  heading?: string;
+  eyebrow?: string;
+}
+
+const {
+  items,
+  sectionId,
+  heading = "¿Qué describe mejor tu operación?",
+  eyebrow = "Selecciona una opción",
+} = Astro.props;
+
+const initialItem = items[0];
+const panelId = `${sectionId}-panel`;
+---
+
+{
+  initialItem && (
+    <section
+      id={sectionId}
+      class="w-full bg-dark-blue py-16 sm:py-20"
+      data-option-selector
+    >
+      <div class="page-container">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
+          {/* Columna izquierda: Encabezado + Botones con el estilo de PrimaryButton */}
+          <div>
+            {eyebrow && (
+              <span class="mb-2 block text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
+                {eyebrow}
+              </span>
+            )}
+            <h2 class="mb-6 text-3xl font-bold text-primary-foreground md:text-4xl">
+              {heading}
+            </h2>
+
+            <div
+              class="flex flex-col gap-3"
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label={heading}
+            >
+              {items.map((item, index) => {
+                const tabId = `${sectionId}-tab-${item.id}`;
+                const ctaText = item.ctaText ?? "Contactar";
+                const ctaHref = item.ctaHref ?? "#contacto";
+
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={tabId}
+                    aria-controls={panelId}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                    data-option-tab
+                    data-subtitle={item.subtitle}
+                    data-description={item.description}
+                    data-cta-text={ctaText}
+                    data-cta-href={ctaHref}
+                    class="group relative inline-flex min-h-12 w-full cursor-pointer items-center justify-between gap-3
+                           overflow-hidden border-2 border-primary px-5 py-3
+                           text-left text-sm font-medium tracking-wide text-primary-foreground
+                           transition-colors duration-300 motion-reduce:transition-none
+                           focus-visible:outline-2 focus-visible:outline-offset-2
+                           focus-visible:outline-primary touch-manipulation sm:text-base"
+                  >
+                    {/* Mismo efecto de barrido diagonal que PrimaryButton */}
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-y-0 -left-8 w-[140%] -translate-x-full
+                             skew-x-[-24deg] bg-primary transition-transform duration-600 ease-out
+                             group-hover:translate-x-0 group-aria-selected:translate-x-0
+                             motion-reduce:transition-none"
+                    />
+
+                    <span class="relative z-10 flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="h-2 w-2 shrink-0 rounded-full bg-primary transition-colors
+                               group-hover:bg-primary-foreground group-aria-selected:bg-primary-foreground"
+                      />
+                      <span>{item.buttonTitle}</span>
+                    </span>
+
+                    <svg
+                      aria-hidden="true"
+                      class="relative z-10 h-4 w-4 shrink-0 text-primary transition-all duration-200
+                             group-hover:translate-x-0.5 group-hover:text-primary-foreground
+                             group-aria-selected:translate-x-1 group-aria-selected:text-primary-foreground"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7.5 4.5 13 10l-5.5 5.5"
+                      />
+                    </svg>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Columna derecha: Tarjeta con subtítulo, texto plano y PrimaryButton */}
+          <div
+            id={panelId}
+            role="tabpanel"
+            aria-labelledby={`${sectionId}-tab-${initialItem.id}`}
+            aria-live="polite"
+            class="relative isolate flex min-h-72 flex-col justify-between overflow-hidden rounded-xl
+                   border border-primary/20 bg-secondary p-6 text-primary-foreground sm:p-10"
+          >
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-12 -top-12
+                     h-48 w-48 rotate-12 bg-primary opacity-15"
+            />
+
+            <div
+              data-panel-body
+              class="panel-content relative z-10 flex flex-1 flex-col justify-between gap-8"
+            >
+              <div>
+                <h3 class="mb-4 text-2xl font-black md:text-3xl">
+                  {initialItem.subtitle}
+                </h3>
+                <p class="max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+                  {initialItem.description}
+                </p>
+              </div>
+
+              <div>
+                <PrimaryButton
+                  href={initialItem.ctaHref ?? "#contacto"}
+                  text={initialItem.ctaText ?? "Contactar"}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-option-selector]")
+    .forEach((container) => {
+      const tabs =
+        container.querySelectorAll<HTMLButtonElement>("[data-option-tab]");
+      const panel = container.querySelector<HTMLElement>('[role="tabpanel"]');
+      const panelBody =
+        container.querySelector<HTMLElement>("[data-panel-body]");
+
+      if (!panel || !panelBody || !tabs.length) return;
+
+      function showTab(selectedTab: HTMLButtonElement) {
+        tabs.forEach((tab) => {
+          const active = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+
+        const subtitle = selectedTab.dataset.subtitle ?? "";
+        const description = selectedTab.dataset.description ?? "";
+        const ctaText = selectedTab.dataset.ctaText ?? "Contactar";
+        const ctaHref = selectedTab.dataset.ctaHref ?? "#contacto";
+
+        const content = document.createElement("div");
+        content.className =
+          "panel-content relative z-10 flex flex-1 flex-col justify-between gap-8";
+
+        const textWrapper = document.createElement("div");
+
+        const headingEl = document.createElement("h3");
+        headingEl.className = "mb-4 text-2xl font-black md:text-3xl";
+        headingEl.textContent = subtitle;
+
+        const paragraph = document.createElement("p");
+        paragraph.className =
+          "max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg";
+        paragraph.textContent = description;
+
+        textWrapper.append(headingEl, paragraph);
+
+        // Replica exactamente la estructura de <PrimaryButton /> al cambiar de opción
+        const ctaWrapper = document.createElement("div");
+        const ctaLink = document.createElement("a");
+        ctaLink.href = ctaHref;
+        ctaLink.className =
+          "group relative overflow-hidden w-full md:w-60 px-4 font-medium border-primary border-2 h-10 inline-flex items-center md:justify-center hover:text-primary-foreground transition-colors duration-300";
+
+        const sweepSpan = document.createElement("span");
+        sweepSpan.setAttribute("aria-hidden", "true");
+        sweepSpan.className =
+          "pointer-events-none absolute inset-y-0 -left-6 w-[140%] -translate-x-full skew-x-[-24deg] bg-primary transition-transform duration-600 ease-out group-hover:translate-x-0";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "relative z-10";
+        labelSpan.textContent = ctaText;
+
+        ctaLink.append(sweepSpan, labelSpan);
+        ctaWrapper.append(ctaLink);
+
+        content.append(textWrapper, ctaWrapper);
+
+        panelBody?.replaceChildren(content);
+        panel?.setAttribute("aria-labelledby", selectedTab.id);
+      }
+
+      container.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const tab = target.closest<HTMLButtonElement>("[data-option-tab]");
+        if (!tab || !container.contains(tab)) return;
+
+        showTab(tab);
+      });
+
+      container.addEventListener("keydown", (event) => {
+        if (!(event.target instanceof HTMLButtonElement)) return;
+
+        const currentIndex = Array.from(tabs).indexOf(event.target);
+        if (currentIndex === -1) return;
+
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        showTab(tabs[nextIndex]);
+      });
+    });
+</script>
+
+<style>
+  .panel-content {
+    animation: swap 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .panel-content {
+      animation: none;
+    }
+  }
+</style>
