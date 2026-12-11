@@ -1,0 +1,34 @@
+[
+    {
+        "id": "gondola-de-pizo",
+        "buttonTitle": "Pasillo central de tienda",
+        "subtitle": "Góndola de piso",
+        "description": "Niveles ajustables para que el surtido cambie sin cambiar el mueble.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+        {
+        "id": "exhibidor-de-cabeza",
+        "buttonTitle": "Cabecera o zona de promoción",
+        "subtitle": "Exhibidor de cabecera",
+        "description": "Da visibilidad a la oferta del momento al final del pasillo.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+        {
+        "id": "caja-o-mostrador",
+        "buttonTitle": "Caja o mostrador",
+        "subtitle": "Display de mostrador",
+        "description": "Pequeño, resistente y pensado para compra de impulso.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+        {
+        "id": "tienda-imagen",
+        "buttonTitle": "Tienda con imagen definida",
+        "subtitle": "Mobiliario a medida",
+        "description": "Diseñamos el mueble con tu paleta, materiales y gráfica.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    }
+]

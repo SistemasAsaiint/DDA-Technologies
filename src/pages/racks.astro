@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro";
+
+import RacksScene from "../components/animations/RacksScene.astro";
+
+import rackInfo from "../data/InfoPages/racksInfo.json";
+import rackFaq from "../data/FAQ/rack-faq.json";
+import rackJobs from "../data/jobsRacks.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#racksInfo" },
+    { label: "Opciones de almacenaje", href: "#jobRack" },
+    { label: "Preguntas frecuentes", href: "#faq-racks" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Racks industriales y almacenaje | DDA Technologies"
+    description="Diseñamos sistemas de racks industriales para aprovechar el espacio y organizar tarimas, cargas largas y productos de alta rotación."
+>
+
+    <Hero 
+        title="Racks y "
+        titleSpan="almacenaje"
+        description="Sistemas de almacenaje dimensionados sobre tu carga, tu altura libre y la forma en que rota tu producto."
+        breadcrumbs={[
+            {label: "Inicio", href: "/"}, {label: "Racks"}
+        ]}
+        primaryCta={{text: "Características", href:"#racksInfo"}}
+        secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
+    >
+        <RacksScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Más posiciones en la misma nave." items={rackInfo} sectionId="racksInfo" />
+
+    <DetailedJob sectionId="jobRack" heading="¿Qué describe mejor tu operación?" items={rackJobs} />
+
+    <FAQ sectionId="faq-racks" heading="Preguntas frecuentes" items={rackFaq} />
+
+    <Contact />
+
+</Layout>

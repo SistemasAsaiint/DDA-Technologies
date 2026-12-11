@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import Hero from "../components/Hero.astro";
+import MontacargasScene from "../components/animations/MontacargasScene.astro";
+import FAQ from "../components/FAQ.astro";
+import Contact from "../components/Contact.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+
+
+import montaFaq from "../data/FAQ/monta-faq.json";
+import montaInfo from "../data/InfoPages/montaInfo.json";
+import montaJobs from "../data/jobsMonta.json";
+
+const navigationLinks = [
+  { label: "Inicio", href: "/" },
+  { label: "Características", href: "#jobsMonta" },
+  { label: "Opciones de operación", href: "#selector-operacion" },
+  { label: "Preguntas frecuentes", href: "#faq-monta" },
+];
+---
+
+<Layout
+  navigationLinks={navigationLinks}
+  title="Montacargas y equipos para almacén | DDA Technologies"
+  description="Encuentra montacargas, transpaletas y apiladores para tu operación. Asesoría en capacidad, autonomía y mantenimiento."
+>
+  <Hero
+    title="Montacargas"
+    titleSpan=""
+    description="Equipos para mover, apilar y surtir con la capacidad, la altura y la autonomía que exige tu turno."
+    breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Montacargas" }]}
+    primaryCta={{ text: "Características", href: "#jobsMonta" }}
+    secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
+  >
+    <MontacargasScene slot="animation" />
+  </Hero>
+
+  <InfoPagesSection heading="Características operativas" items={montaInfo} sectionId="jobsMonta"/>
+
+  <DetailedJob sectionId="selector-operacion"
+  heading="¿Qué describe mejor tu operación?"
+  items={montaJobs} />
+
+  <FAQ sectionId="faq-monta"
+  heading="Preguntas frecuentes"
+  items={montaFaq} />
+
+  <Contact />
+</Layout>

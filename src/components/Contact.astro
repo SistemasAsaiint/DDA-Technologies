@@ -7,7 +7,7 @@ interface Props {
 }
 
 const {  
-  targetEmail = "correo@correo.com" 
+  targetEmail = "ventas@advanteqmexico.com" 
 } = Astro.props;
 ---
 
@@ -76,7 +76,7 @@ const {
           <span class="w-9 h-9 rounded-lg bg-dark-blue flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors motion-reduce:transition-none">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
           </span>
-          <span>advanteqmexico.com</span>
+          <span>ddatechnologies.com.mx</span>
         </a>
       </address>
     </div>
@@ -172,7 +172,7 @@ const {
     const companyInput = document.getElementById('contact-company') as HTMLInputElement;
     const emailInput = document.getElementById('contact-email') as HTMLInputElement;
     const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement;
-    const targetEmail = form.dataset.email || 'correo@correo.com';
+    const targetEmail = form.dataset.email || 'ventas@advanteqmexico.com';
 
     const body = [
       `Nombre: ${nameInput.value.trim()}`,

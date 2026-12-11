@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import  InfoPagesSection  from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro";
+
+import ExhibidoresScene from "../components/animations/ExhibidoresScene.astro";
+
+import exhibInfo from "../data/InfoPages/exhibInfo.json";
+import exhibFaq from "../data/FAQ/exhib-faq.json";
+import exhibJobs from "../data/jobsExhib.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#exhibInfo" },
+    { label: "Aplicaciones", href: "#jobExhib" },
+    { label: "Preguntas frecuentes", href: "#faq-exhib" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Exhibidores comerciales a medida | DDA Technologies"
+    description="Diseñamos exhibidores comerciales, góndolas y mobiliario a medida para tiendas, promociones y puntos de venta."
+>
+
+    <Hero
+        title="Exhibidores"
+        titleSpan="comerciales"
+        description="Mobiliario de exhibición hecho a tu medida e imagen de marca, para que el producto se vea, se encuentre y se venda."
+        breadcrumbs={[
+            {label: "Inicio", href: "/"}, {label: "Exhibidores"}
+        ]}
+        primaryCta={{text: "Características", href:"#exhibInfo"}}
+        secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
+    >
+            <ExhibidoresScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Del punto de venta a la tienda completa." items={exhibInfo} sectionId="exhibInfo" />
+
+    <DetailedJob sectionId="jobExhib" heading="¿Dónde se instalará?" items={exhibJobs} />
+
+    <FAQ sectionId="faq-exhib" heading="Preguntas frecuentes" items={exhibFaq} />
+
+    <Contact />
+    
+</Layout>

@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro"
+
+import ServicioScene from "../components/animations/ServicioScene.astro";
+
+import serviInfo from "../data/InfoPages/serviInfo.json";
+import serviFaq from "../data/FAQ/servi-faq.json";
+import serviJobs from "../data/jobsservi.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Alcance del servicio", href: "#servi-info" },
+    { label: "Mantenimiento", href: "#servi-jobs" },
+    { label: "Preguntas frecuentes", href: "#servi-faq" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Mantenimiento de montacargas y racks | DDA Technologies"
+    description="Mantenimiento preventivo y correctivo, inspección de racks, refacciones y capacitación para mantener tu operación segura."
+>
+
+    <Hero
+        title="Servicio y"
+        titleSpan="mantenimiento"
+        description="Que tu equipo y tu rack sigan trabajando de forma segura, turno tras turno."
+        breadcrumbs={[
+            { label: "Inicio", href: "/"},
+            { label: "Servicios" }
+        ]}
+        primaryCta={{text: "Características", href: "#servi-info"}}
+        secondaryCta={{text: "Hablemos", href: "#contacto"}}
+    >
+            <ServicioScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="" items={serviInfo} sectionId="servi-info" />
+
+    <DetailedJob heading="Operación continua y segura." items={serviJobs} sectionId="servi-jobs" />
+
+    <FAQ heading="Preguntas frecuentes" items={serviFaq} sectionId="servi-faq" />
+
+    <Contact />
+
+</Layout>

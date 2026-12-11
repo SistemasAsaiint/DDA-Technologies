@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro"
+
+import AutomatizaciinScene from "../components/animations/AutomatizacionScene.astro";
+
+import autoInfo from "../data/InfoPages/autoInfo.json";
+import autoFaq from "../data/FAQ/auto-faq.json";
+import autoJobs from "../data/jobsAuto.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Características", href: "#autoInfo" },
+    { label: "Retos operativos", href: "#autoJobs" },
+    { label: "Preguntas frecuentes", href: "#autoFaq" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Automatización logística e industrial | DDA Technologies"
+    description="Automatiza el flujo de materiales con transportadores, clasificación, paletizado e integración con sistemas de almacén y ERP."
+>
+
+    <Hero
+        title="Automatización"
+        titleSpan=""
+        description="Sistemas que reducen los pasos manuales entre recibo, almacén y embarque, y se integran con lo que ya tienes."
+        breadcrumbs={[
+            { label: "Inicio", href: "/"},
+            { label: "Automatización" }
+        ]}
+        primaryCta={{text: "Características", href: "#autoInfo"}}
+        secondaryCta={{text: "Hablemos", href: "#contacto"}}
+    >
+            <AutomatizaciinScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Menos pasos manuales, más flujo." items={autoInfo} sectionId="autoInfo" />
+
+    <DetailedJob heading="¿Cuál es tu cuello de botella?" items={autoJobs} sectionId="autoJobs" />
+
+    <FAQ heading="Preguntas frecuentes" items={autoFaq} sectionId="autoFaq" />
+
+    <Contact />
+
+</Layout>

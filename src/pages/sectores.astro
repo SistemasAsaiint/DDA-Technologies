@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro"
+
+import SectoresScene from "../components/animations/SectoresScene.astro";
+
+import sectoInfo from "../data/InfoPages/sectoInfo.json";
+import sectoFaq from "../data/FAQ/secto-faq.json";
+import sectoJobs from "../data/jobssecto.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Soluciones por industria", href: "#secto-info" },
+    { label: "Preguntas frecuentes", href: "#secto-faq" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Soluciones logísticas por industria | DDA Technologies"
+    description="Soluciones de logística y almacenaje para manufactura, alimentos, e-commerce, automotriz, retail y centros de distribución."
+>
+
+    <Hero
+        title="Sectores"
+        titleSpan=""
+        description="Cada industria mueve su producto de forma distinta. Diseñamos sobre esa diferencia."
+        breadcrumbs={[
+            { label: "Inicio", href: "/"},
+            { label: "Sectores" }
+        ]}
+        primaryCta={{text: "Características", href: "#secto-info"}}
+        secondaryCta={{text: "Hablemos", href: "#contacto"}}
+    >
+            <SectoresScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Soluciones que entienden tu industria." items={sectoInfo} sectionId="secto-info" />
+
+    <!-- <DetailedJob heading="" items={} sectionId="" /> -->
+
+    <FAQ heading="Preguntas frecuentes" items={sectoFaq} sectionId="secto-faq" />
+
+    <Contact />
+
+</Layout>

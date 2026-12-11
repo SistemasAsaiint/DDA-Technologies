@@ -1,261 +1,297 @@
 ---
-import jobs from "../data/jobs.json";
+export interface SolutionTab {
+  id: string;
+  buttonTitle: string;
+  title: string;
+  description: string;
+  items: string[];
+}
 
-const initialJob = jobs[0];
+export interface Props {
+  items: SolutionTab[];
+  sectionId: string;
+  heading: string;
+  eyebrow?: string;
+}
+
+const { items, sectionId, heading, eyebrow = "Selecciona una opción" } = Astro.props;
+
+const initialItem = items[0];
+const panelId = `${sectionId}-panel`;
 ---
 
-<section
-    id="soluciones"
-    class="w-full bg-dark-blue py-16 sm:py-20"
-    data-solutions
->
-    <div class="page-container">
-        <h2 class="mb-8 text-3xl font-bold text-primary-foreground md:text-4xl">
-            Cada metro de tu almacén, trabajando.
-        </h2>
+{
+  initialItem && (
+    <section
+      id={sectionId}
+      class="w-full bg-dark-blue py-16 sm:py-20"
+      data-solutions
+    >
+      <div class="page-container">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12">
+          <div>
+            {eyebrow && (
+              <span class="mb-2 block text-xs font-semibold uppercase tracking-widest text-primary-foreground/60">
+                {eyebrow}
+              </span>
+            )}
+            <h2 class="mb-6 text-3xl font-bold text-primary-foreground md:text-4xl">
+              {heading}
+            </h2>
 
-        <div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[1fr_1.1fr] lg:gap-16">
-            <!-- Tabs -->
             <div
-                class="flex flex-col border-t border-white/20"
-                role="tablist"
-                aria-label="Soluciones disponibles"
+              class="flex flex-col gap-3"
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label={heading}
             >
-                {jobs.map((job, index) => (
-                    <button
-                        type="button"
-                        role="tab"
-                        id={`tab-${job.id}`}
-                        aria-controls="panel-soluciones"
-                        aria-selected={index === 0 ? "true" : "false"}
-                        tabindex={index === 0 ? 0 : -1}
-                        data-job-tab
-                        data-title={job.title}
-                        data-description={job.description}
-                        data-items={JSON.stringify(job.items)}
-                        class="group flex min-h-16 w-full cursor-pointer items-center
-                   justify-between gap-3 border-b border-white/20
-                   px-2 py-5 text-left text-xl font-black tracking-tight
-                   text-primary-foreground/60 transition-all duration-300
-                   hover:text-primary
-                   aria-selected:border-white
-                   aria-selected:bg-white/10
-                   aria-selected:pl-6
-                   aria-selected:text-primary
-                   focus-visible:outline-2
-                   focus-visible:outline-offset-2
-                   focus-visible:outline-primary
-                   touch-manipulation
-                   aria-selected:border-l-8
-                   aria-selected:border-l-primary"
+              {items.map((item, index) => {
+                const tabId = `${sectionId}-tab-${item.id}`;
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={tabId}
+                    aria-controls={panelId}
+                    aria-selected={index === 0 ? "true" : "false"}
+                    tabindex={index === 0 ? 0 : -1}
+                    data-job-tab
+                    data-title={item.title}
+                    data-description={item.description}
+                    data-items={JSON.stringify(item.items)}
+                    class="group relative inline-flex min-h-12 w-full cursor-pointer items-center justify-between gap-3
+                           overflow-hidden border-2 border-primary px-5 py-3
+                           text-left text-sm font-medium tracking-wide text-primary-foreground
+                           transition-colors duration-300 motion-reduce:transition-none
+                           focus-visible:outline-2 focus-visible:outline-offset-2
+                           focus-visible:outline-primary touch-manipulation sm:text-base"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-y-0 -left-8 w-[140%] -translate-x-full
+                             skew-x-[-24deg] bg-primary transition-transform duration-600 ease-out
+                             group-hover:translate-x-0 group-aria-selected:translate-x-0
+                             motion-reduce:transition-none"
+                    />
+
+                    <span class="relative z-10 flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        class="h-2 w-2 shrink-0 rounded-full bg-primary transition-colors
+                               group-hover:bg-primary-foreground group-aria-selected:bg-primary-foreground"
+                      />
+                      <span>{item.buttonTitle}</span>
+                    </span>
+
+                    <svg
+                      aria-hidden="true"
+                      class="relative z-10 h-4 w-4 shrink-0 text-primary transition-all duration-200
+                             group-hover:translate-x-0.5 group-hover:text-primary-foreground
+                             group-aria-selected:translate-x-1 group-aria-selected:text-primary-foreground"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
                     >
-                        <span>{job.buttonTitle}</span>
-
-                        <span
-                            aria-hidden="true"
-                            class="text-2xl transition-transform duration-300 group-aria-selected:translate-x-1"
-                        >
-                            →
-                        </span>
-                    </button>
-                ))}
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7.5 4.5 13 10l-5.5 5.5"
+                      />
+                    </svg>
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            <!-- Panel -->
+          <div
+            id={panelId}
+            role="tabpanel"
+            aria-labelledby={`${sectionId}-tab-${initialItem.id}`}
+            aria-live="polite"
+            class="relative isolate flex min-h-72 flex-col justify-between overflow-hidden rounded-xl
+                   border border-primary/20 bg-secondary p-6 text-primary-foreground sm:p-10"
+          >
             <div
-                id="panel-soluciones"
-                role="tabpanel"
-                aria-labelledby={`tab-${initialJob.id}`}
-                aria-live="polite"
-                class="relative isolate min-h-85 overflow-hidden rounded-xl
-               bg-primary-foreground p-6 text-secondary
-               sm:p-10 lg:p-12"
-            >
-                <!-- Decoración -->
-                <div
-                    aria-hidden="true"
-                    class="pointer-events-none absolute -bottom-12 -right-12
-                 h-56 w-56 rotate-12 opacity-20 bg-primary"
-                >
-                    <div class="h-full w-full border-18 border-secondary"></div>
+              aria-hidden="true"
+              class="pointer-events-none absolute -right-12 -top-12
+                     h-48 w-48 rotate-12 bg-primary opacity-15"
+            />
+
+            <div data-panel-body class="panel-content relative z-10">
+              <div class="flex flex-col gap-6">
+                <div>
+                  <h3 class="mb-3 text-2xl font-black md:text-3xl">
+                    {initialItem.title}
+                  </h3>
+                  <p class="max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+                    {initialItem.description}
+                  </p>
                 </div>
 
-                <!-- Contenido inicial -->
-                <div class="panel-content relative z-10">
-                    <h3 class="mb-4 text-2xl font-black md:text-3xl">
-                        {initialJob.title}
-                    </h3>
-
-                    <p class="mb-7 max-w-prose leading-relaxed opacity-80">
-                        {initialJob.description}
-                    </p>
-
-                    <ul class="grid gap-4">
-                        {initialJob.items.map((item) => (
-                            <li class="flex items-start gap-3">
-                                <span
-                                    aria-hidden="true"
-                                    class="mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary"
-                                ></span>
-                                <span>{item}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                  {initialItem.items.map((bullet) => (
+                    <li class="flex items-start gap-3 rounded-lg bg-dark-blue/40 p-3">
+                      <span
+                        aria-hidden="true"
+                        class="mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary"
+                      />
+                      <span class="text-sm leading-snug sm:text-base">{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+  )
+}
 
 <script>
-    document.addEventListener(
-        "touchstart",
-        (event) => {
-            const touch = event.touches[0];
+  document
+    .querySelectorAll<HTMLElement>("[data-solutions]")
+    .forEach((container) => {
+      const tabs =
+        container.querySelectorAll<HTMLButtonElement>("[data-job-tab]");
+      const panel =
+        container.querySelector<HTMLElement>('[role="tabpanel"]');
+      const panelBody =
+        container.querySelector<HTMLElement>("[data-panel-body]");
 
-            const element = document.elementFromPoint(
-                touch.clientX,
-                touch.clientY,
-            );
+      if (!panel || !panelBody || !tabs.length) return;
 
-            console.log("Elemento tocado:", element);
-            console.log("Elemento superior:", element?.parentElement);
-        },
-        { capture: true, passive: true },
-    );
-    document
-        .querySelectorAll<HTMLElement>("[data-solutions]")
-        .forEach((container) => {
-            const tabs =
-                container.querySelectorAll<HTMLButtonElement>("[data-job-tab]");
-
-            const panel =
-                container.querySelector<HTMLElement>('[role="tabpanel"]');
-
-            if (!panel || !tabs.length) return;
-
-            function showTab(selectedTab: HTMLButtonElement) {
-                // Estado de los botones
-                tabs.forEach((tab) => {
-                    const active = tab === selectedTab;
-
-                    tab.setAttribute("aria-selected", String(active));
-                    tab.tabIndex = active ? 0 : -1;
-                });
-
-                // Obtener información
-                const title = selectedTab.dataset.title ?? "";
-                const description = selectedTab.dataset.description ?? "";
-                const items: string[] = JSON.parse(
-                    selectedTab.dataset.items ?? "[]",
-                );
-
-                // Construir contenido
-                const content = document.createElement("div");
-                content.className = "panel-content relative z-10";
-
-                const heading = document.createElement("h3");
-                heading.className = "mb-4 text-2xl font-black md:text-3xl";
-                heading.textContent = title;
-
-                const paragraph = document.createElement("p");
-                paragraph.className =
-                    "mb-7 max-w-prose leading-relaxed opacity-80";
-                paragraph.textContent = description;
-
-                const list = document.createElement("ul");
-                list.className = "grid gap-4";
-
-                items.forEach((item) => {
-                    const li = document.createElement("li");
-                    li.className = "flex items-start gap-3";
-
-                    const marker = document.createElement("span");
-                    marker.className =
-                        "mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary";
-                    marker.setAttribute("aria-hidden", "false");
-
-                    const text = document.createElement("span");
-                    text.textContent = item;
-
-                    li.append(marker, text);
-                    list.append(li);
-                });
-
-                content.append(heading, paragraph, list);
-
-                // Actualizar panel
-                panel?.replaceChildren(content);
-
-                panel?.setAttribute("aria-labelledby", selectedTab.id);
-            }
-
-            // Un solo evento para todos los botones
-            container.addEventListener("click", (event) => {
-                const target = event.target;
-
-                if (!(target instanceof Element)) return;
-
-                const tab = target.closest<HTMLButtonElement>("[data-job-tab]");
-
-                if (!tab || !container.contains(tab)) return;
-
-                showTab(tab);
-            });
-
-            // Navegación con teclado
-            container.addEventListener("keydown", (event) => {
-                if (!(event.target instanceof HTMLButtonElement)) return;
-
-                const currentIndex = Array.from(tabs).indexOf(event.target);
-
-                if (currentIndex === -1) return;
-
-                let nextIndex = currentIndex;
-
-                if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-                    nextIndex = (currentIndex + 1) % tabs.length;
-                } else if (
-                    event.key === "ArrowUp" ||
-                    event.key === "ArrowLeft"
-                ) {
-                    nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-                } else if (event.key === "Home") {
-                    nextIndex = 0;
-                } else if (event.key === "End") {
-                    nextIndex = tabs.length - 1;
-                } else {
-                    return;
-                }
-
-                event.preventDefault();
-
-                tabs[nextIndex].focus();
-                showTab(tabs[nextIndex]);
-            });
+      function showTab(selectedTab: HTMLButtonElement) {
+        tabs.forEach((tab) => {
+          const active = tab === selectedTab;
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
         });
+
+        const title = selectedTab.dataset.title ?? "";
+        const description = selectedTab.dataset.description ?? "";
+        let bullets: string[] = [];
+
+        try {
+          const parsed: unknown = JSON.parse(
+            selectedTab.dataset.items ?? "[]",
+          );
+          if (Array.isArray(parsed)) {
+            bullets = parsed.map((entry) => String(entry));
+          }
+        } catch {
+          bullets = [];
+        }
+
+        const content = document.createElement("div");
+        content.className = "panel-content relative z-10";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "flex flex-col gap-6";
+
+        const headerCol = document.createElement("div");
+
+        const headingEl = document.createElement("h3");
+        headingEl.className = "mb-3 text-2xl font-black md:text-3xl";
+        headingEl.textContent = title;
+
+        const paragraph = document.createElement("p");
+        paragraph.className =
+          "max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg";
+        paragraph.textContent = description;
+
+        headerCol.append(headingEl, paragraph);
+
+        const list = document.createElement("ul");
+        list.className = "grid gap-3 sm:grid-cols-2 lg:grid-cols-1";
+
+        bullets.forEach((bullet) => {
+          const li = document.createElement("li");
+          li.className =
+            "flex items-start gap-3 rounded-lg bg-dark-blue/40 p-3";
+
+          const marker = document.createElement("span");
+          marker.className =
+            "mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary";
+          marker.setAttribute("aria-hidden", "true");
+
+          const text = document.createElement("span");
+          text.className = "text-sm leading-snug sm:text-base";
+          text.textContent = bullet;
+
+          li.append(marker, text);
+          list.append(li);
+        });
+
+        wrapper.append(headerCol, list);
+        content.append(wrapper);
+
+        panelBody?.replaceChildren(content);
+        panel?.setAttribute("aria-labelledby", selectedTab.id);
+      }
+
+      container.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const tab = target.closest<HTMLButtonElement>("[data-job-tab]");
+        if (!tab || !container.contains(tab)) return;
+
+        showTab(tab);
+      });
+
+      container.addEventListener("keydown", (event) => {
+        if (!(event.target instanceof HTMLButtonElement)) return;
+
+        const currentIndex = Array.from(tabs).indexOf(event.target);
+        if (currentIndex === -1) return;
+
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          nextIndex = (currentIndex + 1) % tabs.length;
+        } else if (
+          event.key === "ArrowUp" ||
+          event.key === "ArrowLeft"
+        ) {
+          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        } else {
+          return;
+        }
+
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        showTab(tabs[nextIndex]);
+      });
+    });
 </script>
 
 <style>
+  .panel-content {
+    animation: swap 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
     .panel-content {
-        animation: swap 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: none;
     }
-
-    @keyframes swap {
-        from {
-            opacity: 0;
-            transform: translateX(18px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateX(0);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .panel-content {
-            animation: none;
-        }
-    }
+  }
 </style>

@@ -1,0 +1,26 @@
+[
+    {
+        "id": "transportadores",
+        "buttonTitle": "Mover cajas de forma repetitiva",
+        "subtitle": "Transportadores",
+        "description": "Eliminan traslados manuales y dan un flujo continuo entre áreas.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "lectura-codigos",
+        "buttonTitle": "Errores en el surtido",
+        "subtitle": "Clasificación con lectura de códigos",
+        "description": "Cada caja se identifica y se envía a su destino sin depender de la memoria.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "celda-paletizado",
+        "buttonTitle": "Tarimado manual",
+        "subtitle": "Celda de paletizado",
+        "description": "Un robot apila con patrón definido y libera personal para otras tareas.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    }
+]

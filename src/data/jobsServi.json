@@ -1,0 +1,26 @@
+[
+    {
+        "id": "inspeccion-racks",
+        "buttonTitle": "Revisar mis racks",
+        "subtitle": "Inspección de racks",
+        "description": "Detectamos golpes, deformaciones y anclajes sueltos antes de que sean un riesgo.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "mantenimiento-coreectivo",
+        "buttonTitle": "Un equipo parado",
+        "subtitle": "Mantenimiento correctivo",
+        "description": "Diagnosticamos y reparamos para que vuelva a operar lo antes posible.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "capacitacion",
+        "buttonTitle": "Operadores nuevos",
+        "subtitle": "Capacitación",
+        "description": "Formamos a tu equipo en maniobra segura y cuidado del equipo.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    }
+]

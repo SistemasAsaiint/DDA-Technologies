@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Inventario y ubicaciones",
+        "description": "Saber qué hay y dónde está cada tarima."
+    },
+    {
+        "title": "Integraciones",
+        "description": "Conexión entre ERP, almacén y equipos."
+    },
+    {
+        "title": "IA aplicada",
+        "description": "Análisis y pronóstico a partir de tus datos de operación."
+    },
+    {
+        "title": "Tableros e indicadores",
+        "description": "Productividad, tiempos y errores en una sola vista."
+    },
+    {
+        "title": "Aplicaciones a medida",
+        "description": "Herramientas hechas para tu proceso, no al revés."
+    },
+    {
+        "title": "Análisis de datos",
+        "description": "De la bitácora de operación a decisiones con evidencia."
+    }
+]

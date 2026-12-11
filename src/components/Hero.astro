@@ -1,111 +1,137 @@
 ---
-import PrimaryButton from '../components/buttons/PimaryButton.astro';
-import SecondaryButton from './buttons/SecondaryButton.astro';
+import PrimaryButton from "../components/buttons/PimaryButton.astro";
+import SecondaryButton from "./buttons/SecondaryButton.astro";
 interface BreadcrumbItem {
-  label: string;
-  href?: string;
+    label: string;
+    href?: string;
 }
 
 interface Props {
-  title: string;
-  titleSpan?: string;
-  description: string;
-  breadcrumbs?: BreadcrumbItem[];
-  primaryCta?: {
-    text: string;
-    href: string;
-  };
-  secondaryCta?: {
-    text: string;
-    href: string;
-  };
+    title: string;
+    titleSpan?: string;
+    description: string;
+    breadcrumbs?: BreadcrumbItem[];
+    primaryCta?: {
+        text: string;
+        href: string;
+    };
+    secondaryCta?: {
+        text: string;
+        href: string;
+    };
 }
 
 const {
-  title,
-  titleSpan,
-  description,
-  breadcrumbs = [],
-  primaryCta,
-  secondaryCta,
+    title,
+    titleSpan,
+    description,
+    breadcrumbs = [],
+    primaryCta,
+    secondaryCta,
 } = Astro.props;
 
 const hasActions = Boolean(primaryCta || secondaryCta);
 ---
 
 <header class="relative w-full overflow-hidden py-16 sm:py-20">
-  <div class="page-container relative z-20 flex flex-col gap-6 text-primary-foreground md:flex-row md:items-center md:gap-8">
-    <div class="flex flex-col gap-4 md:w-5/12 lg:w-1/3">
-      {breadcrumbs.length > 0 && (
-        <nav aria-label="Breadcrumb" class="text-xs sm:text-sm tracking-wide">
-          <ol class="flex flex-wrap items-center gap-1.5">
-            {breadcrumbs.map((item, index) => {
-              const isLast = index === breadcrumbs.length - 1;
+    <div class="page-container relative z-20 flex flex-col gap-6 text-primary-foreground md:flex-row md:items-center md:gap-8">
+        <div class="flex flex-col gap-4 md:w-5/12 lg:w-1/3">
+            {breadcrumbs.length > 0 && (
+                <nav
+                    aria-label="Breadcrumb"
+                    class="text-xs sm:text-sm tracking-wide"
+                >
+                    <ol class="flex flex-wrap items-center gap-1.5">
+                        {breadcrumbs.map((item, index) => {
+                            const isLast = index === breadcrumbs.length - 1;
 
-              return (
-                <li class="flex items-center gap-1.5">
-                  {item.href && !isLast ? (
-                    <a
-                      href={item.href}
-                      class="opacity-75 transition-colors duration-200 hover:text-accent hover:opacity-100"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <span
-                      aria-current={isLast ? 'page' : undefined}
-                      class={isLast ? 'text-accent font-medium' : 'opacity-75'}
-                    >
-                      {item.label}
-                    </span>
-                  )}
+                            return (
+                                <li class="flex items-center gap-1.5">
+                                    {item.href && !isLast ? (
+                                        <a
+                                            href={item.href}
+                                            class="opacity-75 transition-colors duration-200 hover:text-accent hover:opacity-100"
+                                        >
+                                            {item.label}
+                                        </a>
+                                    ) : (
+                                        <span
+                                            aria-current={
+                                                isLast ? "page" : undefined
+                                            }
+                                            class={
+                                                isLast
+                                                    ? "text-accent font-medium"
+                                                    : "opacity-75"
+                                            }
+                                        >
+                                            {item.label}
+                                        </span>
+                                    )}
 
-                  {!isLast && (
-                    <span aria-hidden="true" class="opacity-50">/</span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
+                                    {!isLast && (
+                                        <span
+                                            aria-hidden="true"
+                                            class="opacity-50"
+                                        >
+                                            /
+                                        </span>
+                                    )}
+                                </li>
+                            );
+                        })}
+                    </ol>
+                </nav>
+            )}
 
-      <h1 class="font-regular text-4xl sm:text-5xl lg:text-7xl xl:text-8xl">
-        {title}
-        {titleSpan && (
-          <>
-            {' '}
-            <span class="text-accent font-bold">{titleSpan}</span>
-          </>
-        )}
-      </h1>
+            <h1 class="font-regular text-4xl sm:text-5xl lg:text-7xl xl:text-8xl">
+                {title}
+                {titleSpan && (
+                    <>
+                        {" "}
+                        <span class="text-accent font-bold">{titleSpan}</span>
+                    </>
+                )}
+            </h1>
 
-      <p>{description}</p>
+            <p>{description}</p>
 
-      <div class="w-[20%] h-0.5 md:w-[10%] bg-accent"></div>
+            <div class="w-[20%] h-0.5 md:w-[10%] bg-accent"></div>
 
-      {hasActions && (
-        <div class="flex flex-col gap-3 sm:flex-row">
-          {primaryCta && (
-            <PrimaryButton
-              href={primaryCta.href}
-              text={primaryCta.text}
-            />
-          )}
-          {secondaryCta && (
-            <SecondaryButton
-              href={secondaryCta.href}
-              text={secondaryCta.text}
-            />
-          )}
+            {hasActions && (
+                <div class="flex flex-col gap-3 sm:flex-row">
+                    {primaryCta && (
+                        <PrimaryButton
+                            href={primaryCta.href}
+                            text={primaryCta.text}
+                        />
+                    )}
+                    {secondaryCta && (
+                        <SecondaryButton
+                            href={secondaryCta.href}
+                            text={secondaryCta.text}
+                        />
+                    )}
+                </div>
+            )}
         </div>
-      )}
-    </div>
 
-    {Astro.slots.has('animation') && (
-      <div class="relative z-10 w-full h-64 sm:h-80 md:h-100 lg:h-120 xl:h-135 md:w-7/12 lg:w-2/3">
-        <slot name="animation" />
-      </div>
-    )}
-  </div>
+        {Astro.slots.has("animation") && (
+            <div class="hero-animation relative z-10 w-full h-64 sm:h-80 md:h-90 lg:h-100 xl:h-105 md:w-7/12 lg:w-2/3">
+                <slot name="animation" />
+            </div>
+        )}
+    </div>
 </header>
+
+<style>
+    .hero-animation :global(.scene),
+    .hero-animation :global(.warehouse-demo) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+</style>

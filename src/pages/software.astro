@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import InfoPagesSection from "../components/InfoPagesSection.astro";
+import FAQ from "../components/FAQ.astro";
+import DetailedJob from "../components/DetailedJob.astro";
+import Contact from "../components/Contact.astro"
+
+import SoftwareScene from "../components/animations/SoftwareScene.astro";
+
+import softwInfo from "../data/InfoPages/softwInfo.json";
+import softwFaq from "../data/FAQ/softw-faq.json";
+import softJobs from "../data/jobsSoftw.json";
+
+const navigationLinks = [
+    { label: "Inicio", href: "/" },
+    { label: "Funcionalidades", href: "#softw-info" },
+    { label: "Soluciones", href: "#softw-job" },
+    { label: "Preguntas frecuentes", href: "#softw-faq" },
+];
+---
+
+<Layout
+    navigationLinks={navigationLinks}
+    title="Software logístico e IA para almacenes | DDA Technologies"
+    description="Conecta inventario, ubicaciones y sistemas de almacén con ERP, tableros e inteligencia artificial aplicada a la operación."
+>
+
+    <Hero
+        title="Software y"
+        titleSpan="datos"
+        description="Software e inteligencia artificial que convierten tu operación en información clara para decidir mejor."
+        breadcrumbs={[
+            { label: "Inicio", href: "/"},
+            { label: "Software" }
+        ]}
+        primaryCta={{text: "Características", href: "#softw-info"}}
+        secondaryCta={{text: "Hablemos", href: "#contacto"}}
+    >
+            <SoftwareScene slot="animation" />
+    </Hero>
+
+    <InfoPagesSection heading="Ver tu operación en tiempo real." items={softwInfo} sectionId="softw-info" />
+
+    <DetailedJob heading="¿Qué necesitas ver?" items={softJobs} sectionId="softw-job" />
+
+    <FAQ heading="Preguntas frecuentes" items={softwFaq} sectionId="softw-faq" />
+
+    <Contact />
+
+</Layout>
