@@ -17,6 +17,7 @@ interface Props {
 const {
     links = [
         { label: "Inicio", href: "/" },
+        { label: "Sectores", href: "/sectores" },
         { label: "Soluciones", href: "#soluciones" },
         { label: "Nosotros", href: "#nosotros" },
         { label: "Proceso", href: "#proceso" },
@@ -30,9 +31,9 @@ const servicios = [
     { label: "Montacargas", href: "/montacargas" },
     { label: "Racks", href: "/racks" },
     { label: "Exhibidores", href: "/exhibidores" },
-    { label: "Automatización", href: "/automatizacion" },
-    { label: "Software", href: "/software" },
-    { label: "Sectores", href: "/sectores" },
+    // { label: "Automatización", href: "/automatizacion" },
+    // { label: "Software", href: "/software" },
+    
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, "");
 ---
