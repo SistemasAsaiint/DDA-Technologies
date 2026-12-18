@@ -141,6 +141,9 @@ const {
           ></textarea>
         </div>
 
+        <!-- Campo trampa para bots (los usuarios no lo ven) -->
+        <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+
         <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <FormButton />
 
@@ -162,35 +165,42 @@ const {
 </section>
 
 <script>
+  // Envía el formulario al endpoint /api/contacto, que manda la solicitud por correo a ventas.
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const msgEl = document.getElementById('contact-msg');
 
-  form?.addEventListener('submit', (e) => {
+  const showMsg = (text: string, ok: boolean) => {
+    if (!msgEl) return;
+    msgEl.textContent = text;
+    msgEl.classList.toggle('text-accent', ok);
+    msgEl.classList.toggle('text-red-400', !ok);
+  };
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!form.reportValidity()) return;
 
-    const nameInput = document.getElementById('contact-name') as HTMLInputElement;
-    const companyInput = document.getElementById('contact-company') as HTMLInputElement;
-    const emailInput = document.getElementById('contact-email') as HTMLInputElement;
-    const messageInput = document.getElementById('contact-message') as HTMLTextAreaElement;
-    const targetEmail = form.dataset.email || 'ventas@advanteqmexico.com';
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const label = btn?.querySelector('span span');
+    const original = label?.textContent ?? 'Enviar solicitud';
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('opacity-70', 'pointer-events-none'); }
+    if (label) label.textContent = 'Enviando…';
+    showMsg('', true);
 
-    const body = [
-      `Nombre: ${nameInput.value.trim()}`,
-      `Empresa: ${companyInput.value.trim() || 'No especificada'}`,
-      `Correo: ${emailInput.value.trim()}`,
-      '',
-      messageInput.value.trim()
-    ].join('\n');
-
-    const subject = encodeURIComponent('Solicitud de asesoría desde el sitio web');
-    const encodedBody = encodeURIComponent(body);
-
-    const mailtoLink = document.createElement('a');
-    mailtoLink.href = `mailto:${targetEmail}?subject=${subject}&body=${encodedBody}`;
-    mailtoLink.click();
-
-    if (msgEl) {
-      msgEl.textContent = `Se abrió tu cliente de correo con la solicitud lista para enviar a ${targetEmail}`;
+    try {
+      const res = await fetch('/api/contacto', { method: 'POST', body: new FormData(form) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        form.reset();
+        showMsg('¡Listo! Recibimos tu solicitud y nuestro equipo te contactará pronto.', true);
+      } else {
+        showMsg(data.error || 'No pudimos enviar tu solicitud. Intenta de nuevo.', false);
+      }
+    } catch {
+      showMsg('Sin conexión. Revisa tu internet e intenta de nuevo.', false);
+    } finally {
+      if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.classList.remove('opacity-70', 'pointer-events-none'); }
+      if (label) label.textContent = original;
     }
   });
 </script>

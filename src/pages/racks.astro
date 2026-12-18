@@ -6,7 +6,7 @@ import FAQ from "../components/FAQ.astro";
 import DetailedJob from "../components/DetailedJob.astro";
 import Contact from "../components/Contact.astro";
 
-import RacksScene from "../components/animations/RacksScene.astro";
+import PlataformasScene from "../components/animations/PlataformasScene.astro";
 
 import rackInfo from "../data/InfoPages/racksInfo.json";
 import rackFaq from "../data/FAQ/rack-faq.json";
@@ -37,7 +37,7 @@ const navigationLinks = [
         primaryCta={{text: "Características", href:"#racksInfo"}}
         secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
     >
-        <RacksScene slot="animation" />
+        <PlataformasScene slot="animation" equipos={["cantilever", "selectivo", "mezzanine"]} label="Rack selectivo, mezzanine y rack cantilever sobre plataformas giratorias" />
     </Hero>
 
     <InfoPagesSection heading="Más posiciones en la misma nave." items={rackInfo} sectionId="racksInfo" />
