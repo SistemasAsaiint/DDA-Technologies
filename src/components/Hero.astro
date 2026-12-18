@@ -1,6 +1,7 @@
 ---
 import PrimaryButton from "../components/buttons/PimaryButton.astro";
 import SecondaryButton from "./buttons/SecondaryButton.astro";
+import JsonLd from "./JsonLd.astro";
 interface BreadcrumbItem {
     label: string;
     href?: string;
@@ -31,7 +32,19 @@ const {
 } = Astro.props;
 
 const hasActions = Boolean(primaryCta || secondaryCta);
+
+const breadcrumbList = {
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.label,
+        item: new URL(item.href ?? Astro.url.pathname, Astro.site).href,
+    })),
+};
 ---
+
+{breadcrumbs.length > 1 && <JsonLd data={breadcrumbList} />}
 
 <header class="relative w-full overflow-hidden py-16 sm:py-20">
     <div class="page-container relative z-20 flex flex-col gap-6 text-primary-foreground md:flex-row md:items-center md:gap-8">

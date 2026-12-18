@@ -4,7 +4,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <div class:list={["scene", className]} data-automatizacion-scene>
-  <canvas aria-label="Brazo robótico pasando cajas de una banda transportadora a otra"></canvas>
+  <canvas role="img" aria-label="Brazo robótico pasando cajas de una banda transportadora a otra"></canvas>
 </div>
 
 <style>
@@ -13,7 +13,8 @@ const { class: className = "" } = Astro.props;
 </style>
 
 <script>
-  import { createStage, platform, pallet, mountAll, seg, lerp, COL, THREE } from "./kit";
+  import { createStage, platform, pallet, mountAll, seg, lerp, COL } from "./kit";
+  import * as THREE from "three";
 
   mountAll("[data-automatizacion-scene]", (root) => {
     const s = createStage(root, { w: 15.5, h: 11.5, target: [-3.6, 0.8, -3.2], seed: 31 });

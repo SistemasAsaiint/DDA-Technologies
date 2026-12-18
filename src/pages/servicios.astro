@@ -14,7 +14,7 @@ import serviJobs from "../data/jobsServi.json";
 
 const navigationLinks = [
     { label: "Inicio", href: "/" },
-    { label: "Sectores", href: "/sectores" },
+    { label: "Sectores", href: "/sectores/" },
     { label: "Alcance del servicio", href: "#servi-info" },
     { label: "Mantenimiento", href: "#servi-jobs" },
     { label: "Preguntas frecuentes", href: "#servi-faq" },
@@ -23,6 +23,7 @@ const navigationLinks = [
 
 <Layout
     navigationLinks={navigationLinks}
+    service="Mantenimiento de montacargas y racks"
     title="Mantenimiento de montacargas y racks | DDA Technologies"
     description="Mantenimiento preventivo y correctivo, inspección de racks, refacciones y capacitación para mantener tu operación segura."
 >
@@ -41,7 +42,7 @@ const navigationLinks = [
             <ServicioScene slot="animation" />
     </Hero>
 
-    <InfoPagesSection heading="" items={serviInfo} sectionId="servi-info" />
+    <InfoPagesSection heading="Alcance del servicio" items={serviInfo} sectionId="servi-info" />
 
     <DetailedJob heading="Operación continua y segura." items={serviJobs} sectionId="servi-jobs" />
 

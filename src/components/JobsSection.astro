@@ -1,10 +1,14 @@
 ---
+import PrimaryButton from "../components/buttons/PimaryButton.astro";
+
 export interface SolutionTab {
   id: string;
   buttonTitle: string;
   title: string;
   description: string;
   items: string[];
+  ctaText?: string;
+  ctaHref?: string;
 }
 
 export interface Props {
@@ -17,7 +21,6 @@ export interface Props {
 const { items, sectionId, heading, eyebrow = "Selecciona una opción" } = Astro.props;
 
 const initialItem = items[0];
-const panelId = `${sectionId}-panel`;
 ---
 
 {
@@ -52,13 +55,9 @@ const panelId = `${sectionId}-panel`;
                     type="button"
                     role="tab"
                     id={tabId}
-                    aria-controls={panelId}
+                    aria-controls={`${sectionId}-panel-${item.id}`}
                     aria-selected={index === 0 ? "true" : "false"}
                     tabindex={index === 0 ? 0 : -1}
-                    data-job-tab
-                    data-title={item.title}
-                    data-description={item.description}
-                    data-items={JSON.stringify(item.items)}
                     class="group relative inline-flex min-h-12 w-full cursor-pointer items-center justify-between gap-3
                            overflow-hidden border-2 border-primary px-5 py-3
                            text-left text-sm font-medium tracking-wide text-primary-foreground
@@ -106,11 +105,7 @@ const panelId = `${sectionId}-panel`;
           </div>
 
           <div
-            id={panelId}
-            role="tabpanel"
-            aria-labelledby={`${sectionId}-tab-${initialItem.id}`}
-            aria-live="polite"
-            class="relative isolate flex min-h-72 flex-col justify-between overflow-hidden rounded-xl
+            class="relative isolate flex min-h-72 flex-col overflow-hidden rounded-xl
                    border border-primary/20 bg-secondary p-6 text-primary-foreground sm:p-10"
           >
             <div
@@ -119,30 +114,44 @@ const panelId = `${sectionId}-panel`;
                      h-48 w-48 rotate-12 bg-primary opacity-15"
             />
 
-            <div data-panel-body class="panel-content relative z-10">
-              <div class="flex flex-col gap-6">
-                <div>
-                  <h3 class="mb-3 text-2xl font-black md:text-3xl">
-                    {initialItem.title}
-                  </h3>
-                  <p class="max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-                    {initialItem.description}
-                  </p>
+            {/* Todos los paneles van en el HTML para que los buscadores lean su contenido */}
+            {items.map((item, index) => (
+              <div
+                id={`${sectionId}-panel-${item.id}`}
+                role="tabpanel"
+                aria-labelledby={`${sectionId}-tab-${item.id}`}
+                hidden={index !== 0}
+                class="panel-content relative z-10 flex flex-1 flex-col justify-between gap-8"
+              >
+                <div class="flex flex-col gap-6">
+                  <div>
+                    <h3 class="mb-3 text-2xl font-black md:text-3xl">{item.title}</h3>
+                    <p class="max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                    {item.items.map((bullet) => (
+                      <li class="flex items-start gap-3 rounded-lg bg-dark-blue/40 p-3">
+                        <span
+                          aria-hidden="true"
+                          class="mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary"
+                        />
+                        <span class="text-sm leading-snug sm:text-base">{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-                  {initialItem.items.map((bullet) => (
-                    <li class="flex items-start gap-3 rounded-lg bg-dark-blue/40 p-3">
-                      <span
-                        aria-hidden="true"
-                        class="mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary"
-                      />
-                      <span class="text-sm leading-snug sm:text-base">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <PrimaryButton
+                    href={item.ctaHref ?? "#contacto"}
+                    text={item.ctaText ?? "Contactar"}
+                  />
+                </div>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -151,125 +160,8 @@ const panelId = `${sectionId}-panel`;
 }
 
 <script>
-  document
-    .querySelectorAll<HTMLElement>("[data-solutions]")
-    .forEach((container) => {
-      const tabs =
-        container.querySelectorAll<HTMLButtonElement>("[data-job-tab]");
-      const panel =
-        container.querySelector<HTMLElement>('[role="tabpanel"]');
-      const panelBody =
-        container.querySelector<HTMLElement>("[data-panel-body]");
-
-      if (!panel || !panelBody || !tabs.length) return;
-
-      function showTab(selectedTab: HTMLButtonElement) {
-        tabs.forEach((tab) => {
-          const active = tab === selectedTab;
-          tab.setAttribute("aria-selected", String(active));
-          tab.tabIndex = active ? 0 : -1;
-        });
-
-        const title = selectedTab.dataset.title ?? "";
-        const description = selectedTab.dataset.description ?? "";
-        let bullets: string[] = [];
-
-        try {
-          const parsed: unknown = JSON.parse(
-            selectedTab.dataset.items ?? "[]",
-          );
-          if (Array.isArray(parsed)) {
-            bullets = parsed.map((entry) => String(entry));
-          }
-        } catch {
-          bullets = [];
-        }
-
-        const content = document.createElement("div");
-        content.className = "panel-content relative z-10";
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "flex flex-col gap-6";
-
-        const headerCol = document.createElement("div");
-
-        const headingEl = document.createElement("h3");
-        headingEl.className = "mb-3 text-2xl font-black md:text-3xl";
-        headingEl.textContent = title;
-
-        const paragraph = document.createElement("p");
-        paragraph.className =
-          "max-w-prose text-base leading-relaxed text-primary-foreground/85 sm:text-lg";
-        paragraph.textContent = description;
-
-        headerCol.append(headingEl, paragraph);
-
-        const list = document.createElement("ul");
-        list.className = "grid gap-3 sm:grid-cols-2 lg:grid-cols-1";
-
-        bullets.forEach((bullet) => {
-          const li = document.createElement("li");
-          li.className =
-            "flex items-start gap-3 rounded-lg bg-dark-blue/40 p-3";
-
-          const marker = document.createElement("span");
-          marker.className =
-            "mt-2 h-1.5 w-4 shrink-0 -skew-x-12 bg-primary";
-          marker.setAttribute("aria-hidden", "true");
-
-          const text = document.createElement("span");
-          text.className = "text-sm leading-snug sm:text-base";
-          text.textContent = bullet;
-
-          li.append(marker, text);
-          list.append(li);
-        });
-
-        wrapper.append(headerCol, list);
-        content.append(wrapper);
-
-        panelBody?.replaceChildren(content);
-        panel?.setAttribute("aria-labelledby", selectedTab.id);
-      }
-
-      container.addEventListener("click", (event) => {
-        const target = event.target;
-        if (!(target instanceof Element)) return;
-
-        const tab = target.closest<HTMLButtonElement>("[data-job-tab]");
-        if (!tab || !container.contains(tab)) return;
-
-        showTab(tab);
-      });
-
-      container.addEventListener("keydown", (event) => {
-        if (!(event.target instanceof HTMLButtonElement)) return;
-
-        const currentIndex = Array.from(tabs).indexOf(event.target);
-        if (currentIndex === -1) return;
-
-        let nextIndex = currentIndex;
-
-        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
-          nextIndex = (currentIndex + 1) % tabs.length;
-        } else if (
-          event.key === "ArrowUp" ||
-          event.key === "ArrowLeft"
-        ) {
-          nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
-        } else if (event.key === "Home") {
-          nextIndex = 0;
-        } else if (event.key === "End") {
-          nextIndex = tabs.length - 1;
-        } else {
-          return;
-        }
-
-        event.preventDefault();
-        tabs[nextIndex].focus();
-        showTab(tabs[nextIndex]);
-      });
-    });
+  import { initTabs } from "./tabs";
+  initTabs("[data-solutions]");
 </script>
 
 <style>

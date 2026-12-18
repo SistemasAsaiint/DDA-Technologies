@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import logo from "../assets/logo/logo.webp";
+import { SITE } from "../data/site";
 
 interface NavLink {
   label: string;
@@ -7,7 +9,6 @@ interface NavLink {
 }
 
 interface Props {
-  logoSrc?: string;
   targetEmail?: string;
   phoneDisplay?: string;
   phoneHref?: string;
@@ -22,20 +23,18 @@ interface Props {
 }
 
 const {
-  logoSrc,
-  targetEmail = "ventas@advanteqmexico.com",
-  phoneDisplay = "+52 449 225 3456",
-  phoneHref = "tel:+524492253456",
-  address = "Carolina Villanueva de García 320, Cd. Industrial. 20290",
+  targetEmail = SITE.email,
+  phoneDisplay = SITE.phoneDisplay,
+  phoneHref = `tel:${SITE.phone}`,
+  address = SITE.address,
   websiteLabel = "ddatechnologies.com.mx",
   websiteHref = "https://ddatechnologies.com.mx",
-  facebookHref = "https://www.facebook.com/dda.technologies",
-  linkedinHref = "https://www.linkedin.com/company/dda-technologies/",
-  instagramHref = "https://www.instagram.com/dda_technologies/",
-  companyName = "DDA Technologies",
+  facebookHref = SITE.facebook,
+  linkedinHref = SITE.linkedin,
+  instagramHref = SITE.instagram,
+  companyName = SITE.name,
 } = Astro.props;
 
-const resolvedLogoSrc = logoSrc ?? logo.src;
 const currentYear = new Date().getFullYear();
 
 const socialLinks = [
@@ -63,11 +62,12 @@ const socialLinks = [
       <!-- Columna 1: Marca y redes sociales -->
       <div class="space-y-4">
         <a
-          href="#inicio"
+          href="/"
           class="inline-block focus:outline-none focus:ring-2 focus:ring-accent rounded-md"
         >
-          <img
-            src={resolvedLogoSrc}
+          <Image
+            src={logo}
+            width={416}
             alt={`Logo ${companyName}`}
             class="w-44 sm:w-52 h-auto object-contain"
           />

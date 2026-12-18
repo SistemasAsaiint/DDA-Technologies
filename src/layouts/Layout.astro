@@ -1,6 +1,8 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import JsonLd from "../components/JsonLd.astro";
+import { SITE } from "../data/site";
 import "../styles/global.css";
 
 interface NavigationLink {
@@ -13,32 +15,85 @@ interface Props {
 	navigationLinks?: NavigationLink[];
 	title: string;
 	description: string;
+	service?: string;
+	noindex?: boolean;
 }
 
-const { navigationLinks, title, description } = Astro.props;
-const canonicalUrl = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const { navigationLinks, title, description, service, noindex = false } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL("/og-dda.png", Astro.site).href;
+const businessId = `${SITE.url}/#empresa`;
+
+const business = {
+	"@type": "LocalBusiness",
+	"@id": businessId,
+	name: SITE.name,
+	url: `${SITE.url}/`,
+	logo: `${SITE.url}/dda.png`,
+	image: ogImage,
+	telephone: SITE.phone,
+	email: SITE.email,
+	address: {
+		"@type": "PostalAddress",
+		streetAddress: SITE.street,
+		addressLocality: SITE.city,
+		addressRegion: SITE.region,
+		postalCode: SITE.postalCode,
+		addressCountry: "MX",
+	},
+	sameAs: [SITE.facebook, SITE.linkedin, SITE.instagram],
+};
 ---
 <!doctype html>
 <html lang="es-MX" class="scroll-smooth">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="icon" type="image/svg+xml" href="/dda-2.svg" sizes="32x32" />
-		<link rel="icon" href="/dda-2.svg" />
+		<link rel="icon" type="image/svg+xml" href="/dda-2.svg" />
+		<link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="preload" href="/fonts/CreatoDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/CreatoDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		{noindex ? (
+			<meta name="robots" content="noindex" />
+		) : (
+			<Fragment>
+				<link rel="canonical" href={canonicalUrl} />
+				<meta property="og:url" content={canonicalUrl} />
+			</Fragment>
+		)}
 		<meta property="og:type" content="website" />
 		<meta property="og:locale" content="es_MX" />
-		<meta property="og:site_name" content="DDA Technologies" />
+		<meta property="og:site_name" content={SITE.name} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		{canonicalUrl && <link rel="canonical" href={canonicalUrl.href} />}
-		{canonicalUrl && <meta property="og:url" content={canonicalUrl.href} />}
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="DDA Technologies: soluciones de logística industrial" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<JsonLd data={business} />
+		{service && (
+			<JsonLd
+				data={{
+					"@type": "Service",
+					name: service,
+					description,
+					url: canonicalUrl,
+					provider: { "@id": businessId },
+					areaServed: { "@type": "Country", name: "México" },
+				}}
+			/>
+		)}
 	</head>
 	<body class="bg-secondary">
 		<Navbar links={navigationLinks} />
-		<slot />
+		<main>
+			<slot />
+		</main>
 		<Footer />
 	</body>
 </html>
