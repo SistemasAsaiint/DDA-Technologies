@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import InfoPagesSection from "../components/InfoPagesSection.astro";
 import Hero from "../components/Hero.astro";
-import MontacargasScene from "../components/animations/MontacargasScene.astro";
+import PlataformasScene from "../components/animations/PlataformasScene.astro";
 import FAQ from "../components/FAQ.astro";
 import Contact from "../components/Contact.astro";
 import DetailedJob from "../components/DetailedJob.astro";
@@ -23,18 +23,18 @@ const navigationLinks = [
 
 <Layout
   navigationLinks={navigationLinks}
-  title="Montacargas y equipos para almacén | DDA Technologies"
+  title="Equipos de elevación para almacén | DDA Technologies"
   description="Encuentra montacargas, transpaletas y apiladores para tu operación. Asesoría en capacidad, autonomía y mantenimiento."
 >
   <Hero
-    title="Montacargas"
+    title="Equipos de Elevación"
     titleSpan=""
-    description="Equipos para mover, apilar y surtir con la capacidad, la altura y la autonomía que exige tu turno."
-    breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Montacargas" }]}
+    description="Plataformas de tijera, apiladores y montacargas para mover, apilar y surtir con la capacidad, la altura y la autonomía que exige tu turno."
+    breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Equipos de Elevación" }]}
     primaryCta={{ text: "Características", href: "#jobsMonta" }}
     secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
   >
-    <MontacargasScene slot="animation" />
+    <PlataformasScene slot="animation" equipos={["tijera", "apilador", "montacargas"]} />
   </Hero>
 
   <InfoPagesSection heading="Características operativas" items={montaInfo} sectionId="jobsMonta"/>
