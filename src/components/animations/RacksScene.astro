@@ -4,7 +4,7 @@ const { class: className = "" } = Astro.props;
 ---
 
 <div class:list={["scene", className]} data-racks-scene>
-  <canvas aria-label="Rack selectivo llenándose de tarimas posición por posición"></canvas>
+  <canvas role="img" aria-label="Rack selectivo llenándose de tarimas posición por posición"></canvas>
 </div>
 
 <style>
@@ -13,7 +13,8 @@ const { class: className = "" } = Astro.props;
 </style>
 
 <script>
-  import { createStage, platform, pallet, mountAll, clamp01, COL, THREE } from "./kit";
+  import { createStage, platform, pallet, mountAll, clamp01, COL } from "./kit";
+  import * as THREE from "three";
 
   mountAll("[data-racks-scene]", (root) => {
     const s = createStage(root, { w: 15.5, h: 11.6, target: [0, 2, 0.3], seed: 21 });

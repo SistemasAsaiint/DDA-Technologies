@@ -24,3 +24,5 @@ pnpm-debug.log*
 .idea/
 
 AGENTS.md
+# claves del formulario
+dda-config.php

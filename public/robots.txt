@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ddatechnologies.com.mx/sitemap-index.xml

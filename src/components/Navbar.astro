@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import logo from "../assets/logo/logo.webp";
 import PrimaryButton from "../components/buttons/PimaryButton.astro";
 
@@ -17,25 +18,26 @@ interface Props {
 const {
     links = [
         { label: "Inicio", href: "/" },
-        { label: "Sectores", href: "/sectores" },
-        { label: "Soluciones", href: "#soluciones" },
-        { label: "Nosotros", href: "#nosotros" },
-        { label: "Proceso", href: "#proceso" },
-        { label: "Calculadora", href: "#calculadora" },
+        { label: "Sectores", href: "/sectores/" },
+        { label: "Soluciones", href: "/#soluciones" },
+        { label: "Nosotros", href: "/#nosotros" },
+        { label: "Proceso", href: "/#proceso" },
+        { label: "Calculadora", href: "/#calculadora" },
     ],
     id = "primary-navigation",
 } = Astro.props;
 
 // Opciones del menú desplegable "Servicios"
 const servicios = [
-    { label: "Equipos de Elevación", href: "/montacargas" },
-    { label: "Racks", href: "/racks" },
-    { label: "Exhibidores", href: "/exhibidores" },
+    { label: "Equipos de Elevación", href: "/equipos-de-elevacion/" },
+    { label: "Racks", href: "/racks/" },
+    { label: "Exhibidores", href: "/exhibidores/" },
+    { label: "Mantenimiento", href: "/servicios/" },
     // { label: "Automatización", href: "/automatizacion" },
     // { label: "Software", href: "/software" },
     
 ];
-const currentPath = Astro.url.pathname.replace(/\/$/, "");
+const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
 <style>
@@ -88,9 +90,9 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
         <a
             href="/"
             class="flex h-8 w-40 items-center justify-center p-2 tracking-tight"
-            aria-label="Inicio"
+            aria-label="DDA Technologies, inicio"
         >
-            <img src={logo.src} alt="Logo" class="h-auto w-full" />
+            <Image src={logo} alt="DDA Technologies" width={288} loading="eager" class="h-auto w-full" />
         </a>
 
         <button
@@ -128,7 +130,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, "");
                         <li>
                             <a
                                 href={link.href}
-                                aria-current={link.current ? "page" : undefined}
+                                aria-current={link.current || link.href === currentPath ? "page" : undefined}
                                 class="relative inline-block py-1.5 text-base font-medium hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:py-0 after:absolute after:-bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-primary after:transition-[width] after:duration-200 after:content-[''] hover:after:w-full"
                             >
                                 {link.label}

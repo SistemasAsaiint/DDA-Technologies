@@ -8,7 +8,7 @@
         "ctaHref": "#contacto"
     },
     {
-        "id": "drive-in ",
+        "id": "drive-in",
         "buttonTitle": "Pocas referencias, mucho volumen",
         "subtitle": "Drive-in",
         "description": "Elimina pasillos para ganar densidad; funciona mejor con producto homogéneo.",
@@ -16,7 +16,7 @@
         "ctaHref": "#contacto"
     },
     {
-        "id": "",
+        "id": "flujo-por-gravedad",
         "buttonTitle": "Producto perecedero o con fecha",
         "subtitle": "Flujo por gravedad",
         "description": "Garantiza la rotación primero en entrar, primero en salir sin maniobras extra.",
@@ -24,7 +24,7 @@
         "ctaHref": "#contacto"
     },
         {
-        "id": "",
+        "id": "cantilever",
         "buttonTitle": "Carga larga o voluminosa",
         "subtitle": "Cantilever",
         "description": "Brazos abiertos al frente para cargar y descargar piezas largas.",

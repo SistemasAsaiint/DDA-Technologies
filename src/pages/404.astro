@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Contact from "../components/Contact.astro";
+---
+
+<Layout
+  title="Página no encontrada | DDA Technologies"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <Hero
+    title="Página no"
+    titleSpan="encontrada"
+    description="La página que buscas no existe o cambió de dirección."
+    primaryCta={{ text: "Ir al inicio", href: "/" }}
+    secondaryCta={{ text: "Contáctanos", href: "#contacto" }}
+  />
+  <Contact />
+</Layout>
