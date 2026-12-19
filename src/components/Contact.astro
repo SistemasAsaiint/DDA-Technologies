@@ -166,7 +166,7 @@ const {
 </section>
 
 <script>
-  // Envía el formulario al endpoint /api/contacto, que manda la solicitud por correo a ventas.
+  // Envía el formulario a public/contacto.php, que manda la solicitud por correo a ventas.
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const msgEl = document.getElementById('contact-msg');
 
@@ -189,7 +189,7 @@ const {
     showMsg('', true);
 
     try {
-      const res = await fetch('/api/contacto', { method: 'POST', body: new FormData(form) });
+      const res = await fetch('/contacto.php', { method: 'POST', body: new FormData(form) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         form.reset();
