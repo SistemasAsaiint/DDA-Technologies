@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Selectivo",
+        "description": "Acceso directo a cada tarima; la base de la mayoría de los almacenes."
+    },
+    {
+        "title": "Push-back",
+        "description": "Carriles inclinados con almacenaje último en entrar, primero en salir."
+    },
+    {
+        "title": "Cantilever",
+        "description": "Brazos para carga larga o voluminosa: perfiles, tubo, madera."
+    },
+    {
+        "title": "Drive-in y drive-through",
+        "description": "Alta densidad para pocas referencias con mucho volumen cada una."
+    },
+    {
+        "title": "Flujo por gravedad",
+        "description": "Rotación primero en entrar, primero en salir para producto con fecha."
+    },
+    {
+        "title": "Entrepisos",
+        "description": "Un segundo nivel de trabajo para cargas ligeras y picking manual."
+    }
+]

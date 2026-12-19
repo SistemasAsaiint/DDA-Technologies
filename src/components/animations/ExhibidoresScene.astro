@@ -4,12 +4,12 @@ const { class: className = "" } = Astro.props;
 ---
 
 <div class:list={["scene", className]} data-exhibidores-scene>
-  <svg viewBox="0 0 800 600" role="img" aria-label="Góndolas de tienda que se resurten solas mientras pasa un carrito"></svg>
+  <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Góndolas de tienda que se resurten solas mientras pasa un carrito"></svg>
 </div>
 
 <style>
   .scene{position:relative;width:100%;aspect-ratio:4/3}
-  svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .scene :global(.prod){transform-box:fill-box;transform-origin:50% 100%;transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
   .scene :global(.prod.out){transform:scaleY(0);transition-timing-function:cubic-bezier(.5,0,.8,.4);transition-duration:.28s}
 </style>

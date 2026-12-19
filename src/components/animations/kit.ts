@@ -1,7 +1,6 @@
 // Kit 3D compartido para las escenas isométricas (Three.js + colores de marca).
 import * as THREE from "three";
 import { runLoop, makeRnd } from "./loop";
-export { THREE };
 export * from "./loop";
 
 export const COL = {
@@ -77,7 +76,7 @@ export function createStage(root: HTMLElement, o: StageOpts) {
   const run = (update: (t: number, dt: number) => void, staticT = 0) =>
     runLoop(root, update, { staticT, draw: render, dispose: () => { ro.disconnect(); renderer.dispose(); } });
 
-  return { THREE, scene, camera, renderer, rnd, M, box, tex, unit, run };
+  return { scene, camera, renderer, rnd, M, box, tex, unit, run };
 }
 export type Stage = ReturnType<typeof createStage>;
 

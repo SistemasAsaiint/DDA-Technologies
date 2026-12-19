@@ -1,0 +1,26 @@
+[
+    {
+        "id": "inventario-ubicaciones",
+        "buttonTitle": "Donde está cada tarima",
+        "subtitle": "Inventario y ubicaciones",
+        "description": "Cada movimiento queda registrado y la búsqueda deja de depender de la memoria.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "tableros-indicadores",
+        "buttonTitle": "Como rinde mi operación",
+        "subtitle": "Tableros e indicadores",
+        "description": "Indicadores claros para detectar cuellos de botella y medir mejoras.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    },
+    {
+        "id": "integraciones",
+        "buttonTitle": "Conectar mis sistemas",
+        "subtitle": "Integraciones",
+        "description": "Los datos fluyen entre ERP, almacén y equipos sin capturas duplicadas.",
+        "ctaText": "Contactar",
+        "ctaHref": "#contacto"
+    }
+]

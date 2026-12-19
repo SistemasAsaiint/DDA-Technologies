@@ -8,18 +8,22 @@
       "Racks selectivos de alta densidad",
       "Sistemas Drive-In y Push-Back",
       "Mezzanines y entrepisos estructurales"
-    ]
+    ],
+    "ctaText": "Ver racks industriales",
+    "ctaHref": "/racks/"
   },
   {
     "id": "montacargas",
-    "buttonTitle": "Montacargas",
+    "buttonTitle": "Equipos de Elevación",
     "title": "Equipos de Manejo de Materiales",
     "description": "Flotas eléctricas y de combustión diseñadas para operar en pasillos angostos y jornadas intensivas.",
     "items": [
       "Montacargas retráctiles para gran altura",
       "Patines eléctricos y apiladores",
       "Mantenimiento preventivo y refacciones"
-    ]
+    ],
+    "ctaText": "Ver equipos de elevación",
+    "ctaHref": "/equipos-de-elevacion/"
   },
   {
     "id": "automatizacion",

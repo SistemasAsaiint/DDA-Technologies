@@ -1,0 +1,26 @@
+[
+  {
+    "id": "retractil",
+    "buttonTitle": "Pasillos angostos y alturas altas",
+    "subtitle": "Retráctil",
+    "description": "Alcanza altura con poco pasillo; ideal para racks selectivos de varios niveles en interior.",
+    "ctaText": "Contactar",
+    "ctaHref": "#contacto"
+  },
+  {
+    "id": "contrapesado-electrico",
+    "buttonTitle": "Piso liso y turnos largos",
+    "subtitle": "Contrapesado Eléctrico",
+    "description": "Cero emisiones y bajo mantenimiento para operación continua en interiores y maniobras ágiles.",
+    "ctaText": "Contactar",
+    "ctaHref": "#contacto"
+  },
+  {
+    "id": "apilador",
+    "buttonTitle": "Tramos cortos y carga ligera",
+    "subtitle": "Apilador o transpaleta eléctrica",
+    "description": "Mueve tarimas en distancias cortas con una inversión menor.",
+    "ctaText": "Contactar",
+    "ctaHref": "#contacto"
+  }
+]

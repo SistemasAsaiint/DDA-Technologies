@@ -1,0 +1,28 @@
+---
+// equipos: claves de los 3 equipos, en orden [atrás-derecha, atrás-izquierda, al frente]
+//   Elevación: ["tijera", "apilador", "montacargas"]
+//   Racks:     ["cantilever", "selectivo", "mezzanine"]
+interface Props { class?: string; intervalo?: number; equipos?: string[]; label?: string }
+const {
+  class: className = "",
+  intervalo = 6,
+  equipos = ["tijera", "apilador", "montacargas"],
+  label = "Equipos de elevación sobre plataformas giratorias",
+} = Astro.props;
+
+---
+
+<div class:list={["scene", className]} data-plataformas-scene data-intervalo={intervalo} data-equipos={equipos.join(",")}>
+  <canvas role="img" aria-label={label}></canvas>
+
+</div>
+
+<style>
+  .scene{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+</style>
+
+<script>
+  import { whenIdle } from "./lazy";
+  whenIdle(() => import("./plataformas-scene"));
+</script>

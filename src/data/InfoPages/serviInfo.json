@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Mantenimiento preventivo",
+        "description": "Revisiones programadas para evitar paros."
+    },
+    {
+        "title": "Inspección de racks",
+        "description": "Revisión de estructuras, anclajes y daños por impacto."
+    },
+    {
+        "title": "Refacciones",
+        "description": "Piezas para mantener la operación sin esperas largas."
+    },
+    {
+        "title": "Mantenimiento correctivo",
+        "description": "Atención cuando un equipo se detiene."
+    },
+    {
+        "title": "Capacitación de operadores",
+        "description": "Uso seguro del equipo y buenas prácticas de maniobra."
+    },
+    {
+        "title": "Plan a tu medida",
+        "description": "Calendario de servicio según tu intensidad de uso."
+    }
+]

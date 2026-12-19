@@ -1,0 +1,26 @@
+[
+    {
+        "title": "Transportadores",
+        "description": "Rodillo y banda para mover cajas y tarimas entre áreas."
+    },
+    {
+        "title": "Celdas de manipulación",
+        "description": "Estaciones robotizadas para tareas repetitivas como paletizado."
+    },
+    {
+        "title": "Integración",
+        "description": "Conexión con tu ERP o sistema de almacén."
+    },
+    {
+        "title": "Clasificación y surtido",
+        "description": "Lectura de códigos y desvío automático al destino correcto."
+    },
+    {
+        "title": "Sensores y control",
+        "description": "Lógica de control que coordina equipos y da seguridad."
+    },
+    {
+        "title": "Ingeniería a medida",
+        "description": "Diseño y desarrollo propios sobre tu proceso."
+    }
+]
